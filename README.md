@@ -6,11 +6,11 @@ Alamat produksi: https://peluk-hujanmentari.vercel.app (nama proyek Vercel: `pel
 
 ## Stack
 
-Astro 6 (output statis) · Preact island · Tailwind CSS v4 · TypeScript strict · nanostores · Biome · Vitest · Playwright. Detailnya ada di [docs/TEKNOLOGI.md](docs/TEKNOLOGI.md).
+Astro 7 (output statis) · Preact island · Tailwind CSS v4 · TypeScript strict · nanostores · Biome · Vitest · Playwright. Detailnya ada di [docs/TEKNOLOGI.md](docs/TEKNOLOGI.md).
 
 ## Menjalankan
 
-Butuh Node 22.12+ dan pnpm (`corepack enable pnpm`).
+Butuh Node 22.23.4+ dan pnpm (`corepack enable pnpm`).
 
 ```sh
 pnpm install
@@ -40,6 +40,7 @@ pnpm test:e2e     # alur + aksesibilitas (Playwright + axe), butuh `pnpm build` 
 
 - Sumber panel memakai versi WebP 1080 px dari paket konten, karena beberapa PNG asli (hingga 12,8 MB) melebihi batas 5 MB per file di repo.
 - `src/assets/sampul.jpg` masih **sampul sementara** — ganti dengan sampul resmi (±1080×1920) sebelum rilis.
+- **Astro 7, bukan Astro 6** seperti di `docs/TEKNOLOGI.md`: Astro < 7.2.8 punya celah critical (GHSA-26w7-cxv4-gfx2, RCE lewat optimasi gambar AVIF) dan sharp < 0.35.4 punya celah high. Sisa dokumen tetap berlaku.
 - Daftar periksa rilis ada di `docs/TEKNOLOGI.md` §12.
 
 ## Deploy

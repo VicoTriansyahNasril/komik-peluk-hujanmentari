@@ -8,6 +8,7 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' },
   integrations: [preact()],
+  markdown: { syntaxHighlight: false },
   vite: { plugins: [tailwindcss()] },
   fonts: [
     {
