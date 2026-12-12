@@ -1,0 +1,69 @@
+{
+  "nomor": 2,
+  "judul": "Some realization",
+  "status": "terbit",
+  "thumbnail": "../../assets/thumb/chapter-2.jpg",
+  "kartuSuara": "Riuh kelas ikut terdengar di panel 1 sampai 4.",
+  "panel": [
+    {
+      "nomor": 1,
+      "gambar": "../../assets/komik/chapter-2/panel-01.webp",
+      "alt": "Peringatan fiksi. Papan kelas XI IPS, teman-teman berbisik di depan mading. Aruniya: \"Huh?!\"",
+      "teksSuara": "[suara: kelas ramai]"
+    },
+    {
+      "nomor": 2,
+      "gambar": "../../assets/komik/chapter-2/panel-02.webp",
+      "alt": "Mading nilai ulangan: Aruniya Senja 72. \"Yang dibawah 75, remedial?!\" — \"Heh… ternyata aku gagal lagi. Hehehe…\""
+    },
+    {
+      "nomor": 3,
+      "gambar": "../../assets/komik/chapter-2/panel-03.webp",
+      "alt": "Judul dan \"by Alika\". Aruniya merinding; Mentari mengagetkan: \"Booo!!\" — \"Eh copot, jantung copot!\" Mentari tertawa."
+    },
+    {
+      "nomor": 4,
+      "gambar": "../../assets/komik/chapter-2/panel-04.webp",
+      "alt": "Mentari menunjukkan \"mading buatan\" berisi nama Alina, Aruniya, Bella, Heli: \"Klub Remedial hari ini bosku!!!\""
+    },
+    {
+      "nomor": 5,
+      "gambar": "../../assets/komik/chapter-2/panel-05.webp",
+      "alt": "Aruniya kaget: \"Buset?! Banyak juga?\" — \"Hmm…\""
+    },
+    {
+      "nomor": 6,
+      "gambar": "../../assets/komik/chapter-2/panel-06.webp",
+      "alt": "Klub Remedial: Bella, Lio, dan Alina berbagi keluh kesah soal pelajaran dan game."
+    },
+    {
+      "nomor": 7,
+      "gambar": "../../assets/komik/chapter-2/panel-07.webp",
+      "alt": "Semua tertawa (\"PFTT!\", \"HAHA\"); Mentari menepuk Aruniya."
+    },
+    {
+      "nomor": 8,
+      "gambar": "../../assets/komik/chapter-2/panel-08.webp",
+      "alt": "Mentari: \"Nilai cuma nilai. Semua bisa lebih better dari pada ini~\" Aruniya tersenyum."
+    },
+    {
+      "nomor": 9,
+      "gambar": "../../assets/komik/chapter-2/panel-09.webp",
+      "alt": "Teman-teman kaget: \"Dia tersenyum?!\" — \"Besok, kita belajar lagi, bersama-sama!\""
+    },
+    {
+      "nomor": 10,
+      "gambar": "../../assets/komik/chapter-2/panel-10.webp",
+      "alt": "Aruniya mengangguk dan menulis di buku: \"Hari esok akan jadi hari yang lebih cerah :P\""
+    }
+  ],
+  "suara": [
+    {
+      "trek": "kelas-ramai",
+      "dari": 1,
+      "sampai": 4,
+      "gain": 0.5,
+      "cue": "Kelas ramai"
+    }
+  ]
+}

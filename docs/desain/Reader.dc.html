@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Peluk Hujan, Peluk Mentari · Pembaca</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/neuronworks/styles.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="--bg: {{t.bg}}; --sf: {{t.sf}}; --sk: {{t.sk}}; --ln: {{t.ln}}; --fg: {{t.fg}}; --sec: {{t.sec}}; --act: {{t.act}}; --btn: {{t.btn}}; --btnfg: {{t.btnfg}}; --bar: {{t.bar}}; color-scheme: {{t.scheme}}; width: 390px; min-height: 12000px; box-sizing: border-box; background: var(--bg, #121719); color: var(--fg, #f2ece2); font-family: 'Geist', -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5; display: flex; flex-direction: column">
+
+<div style="position: sticky; top: 0; z-index: 4; transform: {{barTop}}; transition: transform .3s cubic-bezier(.22,1,.36,1); background: var(--bar, rgba(18,23,25,.9)); backdrop-filter: blur(16px) saturate(1.3); border-bottom: 1px solid var(--ln, #2f3a3f)">
+<header style="height: 56px; padding: 0 4px; display: flex; align-items: center; gap: 2px">
+<a href="Main.dc.html" aria-label="Kembali ke beranda" style="width: 44px; height: 44px; display: grid; place-items: center; border-radius: 10px; color: inherit">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+</a>
+<div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25">
+<span style="font-family: 'Geist Mono', monospace; font-size: 10.5px; letter-spacing: .1em; color: var(--sec, #c3c8c4)">{{overline}}</span>
+<span style="font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{titleText}}</span>
+</div>
+<button onClick="{{toggleSound}}" aria-label="{{soundLabel}}" aria-pressed="{{soundOn}}" style="width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: inherit; display: grid; place-items: center; cursor: pointer">
+<sc-if value="{{soundOn}}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></sc-if>
+<sc-if value="{{soundNotOn}}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></sc-if>
+</button>
+<button onClick="{{toggleSettings}}" aria-label="Pengaturan baca" aria-expanded="{{showSettings}}" style="width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: inherit; display: grid; place-items: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+</button>
+</header>
+<div role="progressbar" aria-label="Posisi baca di chapter ini" aria-valuenow="{{progPct}}" aria-valuemin="0" aria-valuemax="100" style="height: 2px"><div style="height: 100%; width: {{progW}}; background: var(--act, #f0c36a)"></div></div>
+
+<sc-if value="{{showSettings}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 10px 16px 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span id="tema-l" style="font-size: 12.5px; color: var(--sec, #c3c8c4)">Tema</span>
+<div role="group" aria-labelledby="tema-l" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 12px; background: var(--sk, #222b2f)">
+<sc-for list="{{themeOpts}}" as="o" hint-placeholder-count="3">
+<button onClick="{{o.pick}}" aria-pressed="{{o.sel}}" style="font: inherit; font-size: 13px; min-height: 40px; border: 0; border-radius: 9px; cursor: pointer; background: {{o.bg}}; color: {{o.fg}}; box-shadow: {{o.sh}}">{{o.label}}</button>
+</sc-for>
+</div>
+</div>
+<button role="switch" aria-checked="{{captions}}" onClick="{{toggleCaptions}}" style="font: inherit; color: inherit; background: transparent; border: 0; padding: 0; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; text-align: left">
+<span style="display: flex; flex-direction: column"><span>Teks suara</span><span style="font-size: 12.5px; color: var(--sec, #c3c8c4)">Keterangan suara di panel, untuk yang membaca tanpa audio</span></span>
+<span aria-hidden="true" style="flex-shrink: 0; width: 40px; height: 24px; border-radius: 999px; background: {{capTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{capKnob}}; width: 18px; height: 18px; border-radius: 999px; background: #fff"></span></span>
+</button>
+</div>
+</sc-if>
+
+<sc-if value="{{soundOn}}" hint-placeholder-val="{{ false }}">
+<div style="height: 42px; padding: 0 8px 0 16px; display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--ln, #2f3a3f)">
+<span aria-hidden="true" style="flex-shrink: 0; width: 8px; height: 8px; border-radius: 999px; background: {{dot}}"></span>
+<span aria-live="polite" style="flex-grow: 1; min-width: 0; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{cueText}}</span>
+<label style="display: flex; align-items: center">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Volume</span>
+<input type="range" min="0" max="100" value="{{volPct}}" onInput="{{setVol}}" style="width: 96px; accent-color: {{t.act}}">
+</label>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{isBaca}}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{showAsk}}" hint-placeholder-val="{{ true }}">
+<section aria-labelledby="ask-h" style="margin: 16px; padding: 16px; border-radius: 18px; background: var(--sf, #1a2124); border: 1px solid var(--ln, #2f3a3f); display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--act, #f0c36a); margin-top: 1px"><path d="M7 16a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a3.5 3.5 0 0 1-.5 7z"/><path d="M8 19.5l-1 2M12 19.5l-1 2M16 19.5l-1 2"/></svg>
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h2 id="ask-h" style="margin: 0; font-size: 15px; font-weight: 600">Dengar hujannya juga?</h2>
+<p style="margin: 0; font-size: 13px; color: var(--sec, #c3c8c4)">{{askText}}</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button onClick="{{enableSound}}" style="font: inherit; font-weight: 600; min-height: 46px; border-radius: 999px; border: 0; background: var(--btn, #f0c36a); color: var(--btnfg, #2a1e17); cursor: pointer">Nyalakan suara</button>
+<button onClick="{{declineSound}}" style="font: inherit; font-weight: 500; min-height: 46px; border-radius: 999px; border: 1px solid var(--ln, #2f3a3f); background: transparent; color: inherit; cursor: pointer">Tanpa suara</button>
+</div>
+</section>
+</sc-if>
+
+<div onClick="{{toggleBars}}" style="display: flex; flex-direction: column; background: #ffffff; cursor: pointer">
+<sc-for list="{{panels}}" as="p" hint-placeholder-count="15">
+<div ref="{{p.ref}}" data-p="{{p.n}}" style="position: relative; line-height: 0">
+<img src="{{p.src}}" alt="{{p.alt}}" loading="{{p.loading}}" style="display: block; width: 390px; height: {{p.h}}">
+<sc-if value="{{p.hasVideo}}" hint-placeholder-val="{{ false }}"><video aria-hidden="true" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="metadata" style="position: absolute; left: 0; top: 145px; width: 390px; height: 462px; object-fit: cover; mix-blend-mode: screen; opacity: .85; pointer-events: none"><source src="/_blob/ce7782e918c6ed255edfddabc4d846f7" type="video/webm"><source src="/_blob/0266bcc9132f3e7558ffd8ade80d7aa6" type="video/mp4"></video></sc-if>
+<sc-if value="{{p.showCap}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 12px; top: {{p.capTop}}; padding: 4px 10px; border-radius: 999px; background: rgba(18,23,25,.82); color: #fff; font-size: 12px; line-height: 1.5">{{p.cap}}</span></sc-if>
+</div>
+</sc-for>
+</div>
+
+<section aria-labelledby="end-h" style="padding: 28px 20px 32px; display: flex; flex-direction: column; gap: 14px">
+<h2 id="end-h" style="margin: 0; text-align: center; font-size: 17px; font-weight: 600">{{endTitle}}</h2>
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{goNext}}" style="font: inherit; width: 100%; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 16px; background: var(--sf, #1a2124); border: 1px solid var(--ln, #2f3a3f); color: inherit">
+<img src="{{next.thumb}}" alt="" style="width: 100px; height: 69px; object-fit: cover; border-radius: 10px">
+<span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 12.5px; color: var(--sec, #c3c8c4)">Selanjutnya · Chapter {{next.n}}</span><span style="font-weight: 600">{{next.title}}</span></span>
+<span style="min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--btn, #f0c36a); color: var(--btnfg, #2a1e17); display: flex; align-items: center; font-size: 13px; font-weight: 600">Lanjut</span>
+</button>
+</sc-if>
+<sc-if value="{{isLast}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; text-align: center; font-size: 13.5px; color: var(--sec, #c3c8c4)">Tamat. Terima kasih sudah menemani Aruniya dan Mentari sampai akhir.</p>
+<a href="Main.dc.html" style="width: 100%; min-height: 50px; border-radius: 999px; background: var(--btn, #f0c36a); color: var(--btnfg, #2a1e17); display: flex; align-items: center; justify-content: center; font-weight: 600; text-decoration: none">Kembali ke beranda</a>
+</sc-if>
+</section>
+
+<nav aria-label="Navigasi chapter" style="position: sticky; bottom: 0; z-index: 4; transform: {{barBottom}}; transition: transform .3s cubic-bezier(.22,1,.36,1); background: var(--bar, rgba(18,23,25,.9)); backdrop-filter: blur(16px) saturate(1.3); border-top: 1px solid var(--ln, #2f3a3f)">
+<sc-if value="{{showMenu}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 10px; overflow-x: auto; padding: 14px 16px 4px; scroll-snap-type: x mandatory">
+<sc-for list="{{chapters}}" as="c" hint-placeholder-count="5">
+<div style="flex-shrink: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 4px; font-size: 12px; text-align: center; opacity: {{c.op}}">
+<button onClick="{{c.go}}" aria-current="{{c.current}}" aria-label="Chapter {{c.n}}: {{c.title}}" style="padding: 0; border: 0; background: transparent; cursor: pointer; display: block; line-height: 0; border-radius: 10px; box-shadow: {{c.ring}}"><img src="{{c.thumb}}" alt="" style="width: 116px; height: 80px; object-fit: cover; border-radius: 10px"></button>
+<span>Chapter {{c.n}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<div style="height: 60px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between">
+<button onClick="{{goPrev}}" disabled="{{noPrev}}" aria-label="Chapter sebelumnya" style="width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: inherit; opacity: {{prevOp}}; display: grid; place-items: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+</button>
+<button onClick="{{toggleMenu}}" aria-expanded="{{showMenu}}" style="font: inherit; font-family: 'Geist Mono', monospace; font-size: 13px; letter-spacing: .08em; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--sk, #222b2f); color: inherit; cursor: pointer">{{overline}}</button>
+<button onClick="{{goNext}}" disabled="{{noNext}}" aria-label="Chapter berikutnya" style="width: 44px; height: 44px; border: 0; border-radius: 10px; background: transparent; color: inherit; opacity: {{nextOp}}; display: grid; place-items: center; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</button>
+</div>
+</nav>
+</sc-if>
+
+<sc-if value="{{isMemuat}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="padding: 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; color: var(--sec, #c3c8c4)">{{loadText}}</span>
+<div style="height: 2px; border-radius: 999px; background: var(--sk, #222b2f); overflow: hidden"><div style="width: 35%; height: 100%; background: var(--act, #f0c36a)"></div></div>
+</div>
+<div aria-hidden="true" style="display: flex; flex-direction: column; gap: 2px">
+<div style="height: 762px; background: var(--sk, #222b2f)"></div>
+<div style="height: 400px; background: var(--sf, #1a2124)"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{isGagal}}" hint-placeholder-val="{{ false }}">
+<section role="alert" style="margin: 96px 20px; padding: 28px 22px; border-radius: 20px; background: var(--sf, #1a2124); border: 1px solid var(--ln, #2f3a3f); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--sec, #c3c8c4)"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><path d="M3 3l18 18"/></svg>
+<h2 style="margin: 0; font-size: 18px; font-weight: 600">Sinyalnya ikut kehujanan</h2>
+<p style="margin: 0; font-size: 13.5px; color: var(--sec, #c3c8c4)">Panel belum bisa dimuat karena koneksi terputus. Panel yang sudah tampil tetap bisa dibaca.</p>
+<button onClick="{{retry}}" style="font: inherit; font-weight: 600; margin-top: 8px; width: 100%; min-height: 50px; border-radius: 999px; border: 0; background: var(--btn, #f0c36a); color: var(--btnfg, #2a1e17); cursor: pointer">Coba lagi</button>
+<a href="Main.dc.html" style="min-height: 44px; display: flex; align-items: center; font-size: 13px; color: var(--sec, #c3c8c4); text-decoration: none">Kembali ke daftar chapter</a>
+</section>
+</sc-if>
+
+<sc-if value="{{isTidakAda}}" hint-placeholder-val="{{ false }}">
+<section role="alert" style="margin: 96px 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 10.5px; letter-spacing: .1em; color: var(--sec, #c3c8c4)">404</p>
+<h2 style="margin: 0; font-size: 20px; font-weight: 600">Chapter ini tidak ditemukan</h2>
+<p style="margin: 0; font-size: 13.5px; color: var(--sec, #c3c8c4); max-width: 300px">Mungkin tautannya salah ketik, atau chapter-nya belum terbit. Semua chapter ada di halaman depan.</p>
+<a href="Main.dc.html" style="margin-top: 8px; width: 100%; min-height: 50px; border-radius: 999px; background: var(--btn, #f0c36a); color: var(--btnfg, #2a1e17); display: flex; align-items: center; justify-content: center; font-weight: 600; text-decoration: none">Lihat semua chapter</a>
+</section>
+</sc-if>
+
+<sc-if value="{{isAkhir}}" hint-placeholder-val="{{ false }}">
+<section aria-labelledby="akhir-h" style="padding: 36px 20px 40px; display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center">
+<img src="/_blob/d5454b04641b86a9b95ea46580464eff" alt="" style="width: 300px; height: 206px; object-fit: cover; border-radius: 16px">
+<p style="margin: 8px 0 0; font-family: 'Geist Mono', monospace; font-size: 10.5px; letter-spacing: .1em; color: var(--sec, #c3c8c4)">TAMAT · CHAPTER 5 · PELUK HUJAN, PELUK MENTARI</p>
+<h2 id="akhir-h" style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Kamu sudah membaca seluruh cerita</h2>
+<p style="margin: 0; font-size: 13.5px; color: var(--sec, #c3c8c4); max-width: 300px">Terima kasih sudah menemani Aruniya dan Mentari, dari hujan pertama sampai matahari muncul lagi.</p>
+<a href="Main.dc.html" style="margin-top: 8px; width: 100%; min-height: 50px; border-radius: 999px; background: var(--btn, #f0c36a); color: var(--btnfg, #2a1e17); display: flex; align-items: center; justify-content: center; font-weight: 600; text-decoration: none">Kembali ke beranda</a>
+<button onClick="{{goFirst}}" style="font: inherit; border: 0; background: transparent; cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: 13px; color: var(--sec, #c3c8c4)">Baca ulang dari Chapter 1</button>
+</section>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["sistem","terang","gelap"],"default":"sistem"},"view":{"editor":"enum","options":["baca","memuat","gagal","tidakada","akhir"],"default":"baca"},"chapter":{"editor":"enum","options":["1","2","3","4","5"],"default":"1"},"soundState":{"editor":"enum","options":["tanya","nyala","mati"],"default":"tanya"},"captions":{"editor":"boolean","default":false},"$preview":{"width":390,"height":12000}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    try {
+      this.mq = window.matchMedia('(prefers-color-scheme: dark)');
+      this.onMq = () => this.setState({ sysDark: this.mq.matches });
+      this.onMq();
+      this.mq.addEventListener('change', this.onMq);
+    } catch (e) {}
+    try { this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { this.reduce = false; }
+    if (this.props.theme == null) {
+      try { const s = localStorage.getItem('phpm-tema'); if (s) this.setState({ theme: s }); } catch (e) {}
+    }
+    this.vis = {}; this.trk = {}; this.els = {}; this.refFns = {};
+    this.onVis = () => { if (document.hidden) this.pauseAll(); else if (this.sound() === 'nyala') this.sync(true); };
+    document.addEventListener('visibilitychange', this.onVis);
+    this.onScroll = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+      if (Math.abs(p - (this.state.prog || 0)) > 0.01) this.setState({ prog: p });
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    if (this.sound() === 'nyala') {
+      this.onFirst = () => { this.unlock(); document.removeEventListener('pointerdown', this.onFirst); };
+      document.addEventListener('pointerdown', this.onFirst);
+    }
+    this.observe();
+  }
+  componentDidUpdate() { this.observe(); }
+  componentWillUnmount() {
+    try { this.mq.removeEventListener('change', this.onMq); } catch (e) {}
+    document.removeEventListener('visibilitychange', this.onVis);
+    window.removeEventListener('scroll', this.onScroll);
+    if (this.onFirst) document.removeEventListener('pointerdown', this.onFirst);
+    if (this.io) this.io.disconnect();
+    clearTimeout(this.cueT); clearTimeout(this.loadT);
+    this.pauseAll();
+  }
+  data() {
+    return {
+      meta: [
+        ['What a weird day!', '1e98cd16ff7cf58c11e686c0d3944c7e'],
+        ['Some realization', '951690aa7e0feac928f17bcb4698f391'],
+        ['A mask called happiness', '4fbc872df82438f86ec0cb6c16aea973'],
+        ['Embrace the cloud, embrace the darkness', '2f24474c5d807119aaf946b3abfc2041'],
+        ['Peluk hujan, peluk mentari', 'd5454b04641b86a9b95ea46580464eff']
+      ],
+      panels: {"1":[["be45fe5d64cda64237ca4a3c8e310f53",1,"Peringatan: cerita ini fiksi; nama, tokoh, tempat, dan peristiwa tidak merujuk pada pihak mana pun. Lalu langit mendung dan hujan deras, tsss…","",762],["19cf52dfbdbab6d9554ccc3261feb46b",2,"Hujan di atas gedung sekolah, shhh… Bel berbunyi kriiing. Teman sekelas berbisik-bisik. Aruniya menghela napas: huft.","[suara: hujan]",762],["040bfc808ad3d323b6188e3b54b4ec8c",3,"Kelas XI IPS. Teman sekelas: Buset, hujan dong… males banget. Aruniya, 17 tahun, menggambar di mejanya.","",762],["83883b6bb357788e60dbb9088fc9c9de",4,"Judul: Peluk Hujan, Peluk Mentari, by Alika. Doodle di buku Aruniya. Ya gak apa-apa sih, yang penting aku bawa payung!","",762],["474945a8a4d9b17af358d65351476d76",5,"Pulang sekolah, hujan sraaah. Aruniya membuka payung kuningnya sambil tersenyum. Dua teman memanggilnya.","",762],["ceaa55b568eeac38d6898ed515da144b",6,"Teman-teman: Eh, Naya! Kita pulang bareng yuk! Aruniya: Eh sorry ya, kalian pulang duluan aja. Aku masih mau di sini, sambil nikmatin hujan.","",762],["038942615202c3014ceba68d463ecad6",7,"Teman-teman: Dih, dasar aneh! Bye bye. Aruniya tersenyum lebar dan melambai.","",762],["9a9cf42ad5cdff6505709663beb65ca2",8,"Angin kencang, whoosh. Payung Aruniya terbalik: Kambing… tiba-tiba ngadi-ngadi nih payung. Byur! Aruniya basah kuyup.","",762],["9e71e7aaa7e52be31faa7aa149c28450",9,"Payungnya rusak. Huft… Srakk! Srakk! Suara dari atas: Excuse me gadis— huaaaa!","",762],["09b31f2adbdb3a6b72eb46da9d44f1ce",10,"Seorang gadis berkacamata jatuh dari pohon sambil berteriak ahhhh! Aruniya terkejut.","",762],["55ea0405dc5d1c12bbcb892577276869",11,"Gadis berjas hujan biru muda berdiri di depan Aruniya. Di nametag-nya tertulis Mentari. Pft…","",762],["d420dfad76f576b1aaa427bf8b0b25cf",12,"Mentari tertawa: Buahaha! Itu payung kamu dapet dari mana? Kok kaya kusut gitu? Aruniya: Memangnya kenapa? Payungnya juga punyaku, hmpph…","",762],["88d3d369b43851eb892d4449a590404a",13,"Mentari: Perkenalkan! Namaku Mentari. Aruniya: Udah tau, lagian namamu ada di nametag-mu tuh! Mentari: Dih! Santai aja kali, hehe~","",762],["2de2f3da1af3343c57dd8967408816c1",14,"Mentari: Kalau begitu! Karena sudah basah… Grab! Mentari menarik tangan Aruniya. Sekalian saja kita basah!","",762],["bb2d0b9a5f688900123123e9c009c40c",15,"Yippieeee! Mentari dan Aruniya berlari menerobos hujan sambil bergandengan tangan.","",762]],"2":[["b81b3042689ca8416b500f9c409355bf",1,"Peringatan fiksi. Papan kelas XI IPS, teman-teman berbisik di depan mading. Aruniya: Huh?!","[suara: kelas ramai]",762],["6362960d261dae8f6aaf9d417434466a",2,"Mading nilai ulangan: nilai Aruniya 72. Yang di bawah 75 remedial?! Heh… ternyata aku gagal lagi. Hehehe…","",762],["6981840f6afd394bf178263ec45f22e7",3,"Judul, by Alika. Aruniya merinding; Mentari mengagetkan: Booo!! Eh copot, jantung copot! Mentari tertawa.","",940],["40404535663307c54abc8b0365a332eb",4,"Mentari menunjukkan mading buatannya berisi nama-nama yang remedial: Klub Remedial hari ini, bosku!!!","",762],["8b1400b2f2c1bcf2eaf88b5e87803063",5,"Aruniya kaget: Buset?! Banyak juga? Hmm…","",762],["51a3515a3f68f6efa948de9a4b62ff7e",6,"Klub Remedial: Bella, Lio, dan Alina berbagi keluh kesah soal pelajaran dan game.","",762],["faecb0ac7316c322bca5bda11d2720f2",7,"Semua tertawa, pftt, haha. Mentari menepuk Aruniya.","",762],["0444adfbaf0034c1a0276e8b794f488f",8,"Mentari: Nilai cuma nilai. Semua bisa lebih better daripada ini~ Aruniya tersenyum.","",762],["730722729a8233a9e09c6b1520a89b05",9,"Teman-teman kaget: Dia tersenyum?! Besok, kita belajar lagi, bersama-sama!","",762],["9f611e9b6c5189a720cbc87d3af7c1db",10,"Aruniya mengangguk dan menulis di bukunya: Hari esok akan jadi hari yang lebih cerah :P","",762]],"3":[["b28172127ae418b740f6a31d6ef0cd55",1,"Peringatan fiksi. Jam istirahat 12.00; Aruniya menggulir media sosial di HP-nya, tap tap.","[suara: ketukan layar HP]",762],["1d65eb042198ff2b647ace0edc4bd19e",2,"Unggahan teman-teman tampak bahagia; Aruniya termenung sendirian di bangku taman.","",762],["aaa0999f39ca79b7c013e7dcb204ff78",3,"Judul, by Alika. Mentari mengambil HP Aruniya: Hei!!","",762],["15ba26397b2be058ec8cf77fe9c3c7f2",4,"Mentari: Kita ngapain sih jealous dengan keadaan orang lain? Belum tentu juga loh mereka beneran bahagia…","",762],["9e384c28c7379900c08abfcff78ea3a6",5,"Mentari bercerita tentang si A yang menemukan safe space-nya di sekolah.","",762],["928e21e3b98fa3685d300e6999cf9785",6,"Si B punya masalah mental lalu bangkit lagi; lalu si C…","",762],["b2d9b15aa992b573ab39b92bd7a429c3",7,"Si C baru saja kehilangan, dan bangkit karena dukungan dan doa. Aruniya terpana.","",762],["65bbccfa9f68bb3ea6c2c849daf1a971",8,"Aruniya: Begitu…? Mentari tersenyum di bawah langit cerah.","",762],["09fda03e60d55a48b4c844016acaccd8",9,"Setiap orang memiliki badai mereka masing-masing… Aruniya menggenggam tangan Mentari.","",762],["d1aa3338324eb1cf0760497eb01c76b5",10,"Akan kucoba… mungkin… Mereka berfoto bersama, tap, klik!","",762]],"4":[["36d546129ba63457623891a397acc318",1,"Peringatan fiksi. Pulang sekolah, hujan deras: Srahhhh! Wajah Aruniya basah oleh hujan.","",762],["8edca5b870efc837134c7218e5c5a758",2,"Aruniya berdiri sendirian di balkon sekolah, membelakangi kita, memandangi hujan yang terus turun.","",762],["ecc2d1533010fe9e3eab027d4201e45a",3,"Judul, by Alika. Hmmm… Entah kenapa, aku merasa… Buku penuh coretan merah dan nilai jelek.","",762],["c1aad01af9c33c55c7459edfbc71ae5e",4,"Kayaknya, semua itu udah gak ada gunanya lagi deh… Pikiranku terus kacau. Aku ingin melakukan sesuatu, tapi rasanya semakin hampa saja… Langkah kaki, tap tap.","",762],["5f3abe92be6cb7925386074c2d65dcb0",5,"Mentari: Heya… lagi sendiri aja nih! Mentari menarik Aruniya duduk di bangku taman di bawah hujan, tss…","",762],["7b58232266f7ea5e05ce37352a1fb513",6,"Sigh… Aku tau setiap hari masalah sering timbul… Tapi aku merasa aku tidak berkembang.","",762],["beff40f481661f46acbeb514dd2af24d",7,"Suara ini… berisik sekali… Sejak kecil, aku selalu menyembunyikan emosiku… Dan sekarang, itu jadi sesak sekali…","",762],["08f86051f7b1ff35d39c78140e391e3b",8,"Tekanan ini… perlahan menghancurkanku. Aruniya kecil dikelilingi bayangan hitam bermata yang menunjuk ke arahnya.","[suara: tawa mengejek]",762],["3c0b1f6246425e0014fb49ed283de51a",9,"Aruniya bercerita panjang, bla bla. Mentari mende-ngar sambil tersenyum.","",762],["2684a31ae3067a9c1f89bc41081e78b5",10,"Dia tidak pergi…? Mentari tetap duduk di bangku di bawah hujan. Dia mendengarkanku…","",762],["1df8309c0c7262d64997e0c041db8fdd",11,"Mentari: Gimana kalau kamu coba membicarakannya pada guru BK (Bimbingan Konseling)? Hm… Mentari tersenyum, Aruniya mengangguk.","",762],["9a3bcaff7959eb5747a8fb9dff656634",12,"Bimbingan Konseling: Aruniya dan Mentari bercerita kepada guru BK yang mengacungkan jempol, lalu menepuk kepala Aruniya.","",762],["5244fc3c0e29d5cb33f01d1f06621ac5",13,"Mentari dan Aruniya saling berhadapan, tersenyum dalam cahaya keemasan.","",762]],"5":[["008f323c121adcbaf66790e9f1e158ae",1,"Peringatan fiksi. Doodle di buku, sret… thuk! Mulai hari itu… Aruniya kembali menggambar, srat srat.","",762],["cb0e41117a6cf4750421621527bd685e",2,"Buku penuh doodle. Aku mencoba untuk lebih terbuka. Aruniya tertawa bersama teman-temannya.","",762],["560c754f782a996aa9ab3f0a268c2b7e",3,"Judul, by Alika. Aruniya: Aku cari Mentari loh? Teman-teman bingung: Kamu cari siapa?","",762],["fdfef3e10408a301efe631204c05d347",4,"Teman: Hah? Mentari? Matahari di langit kah? Aruniya: Bukan ih! Dia seorang perempuan, seumuran kita. Rambutnya cerah, panjang, pakai kacamata… kacamata nenek-nenek!","",762],["01cd43417791bbff84c5589a6b71eaea",6,"Aruniya: Dia kan yang buat klub perkumpulan nilai-nilai kita yang anjlok? Teman: Setahu kami, tidak ada murid yang namanya…","",762],["c68b1aeda1694a08be99ac2c4e3a5c82",7,"Mentari. Huh? Teman: Setahu kami, tidak ada yang namanya Mentari. Memangnya siapa ya? Perasaan itu kamu sendiri deh.","",762],["ec9b59b45f4bdc12f000208a301af5a9",8,"Sring— Drap drap! Aruniya berlari, woosh, lalu kembali ke kelas, srug.","",762],["d8e53731cfedab0ddcdc75a050442357",9,"Sring! Flip flip: buku doodle Aruniya terbuka, ada gambar Mentari di samping namanya.","",762],["c50fa35be98d62058f3ee898004c03a3",10,"Tulisan di buku: Kalau suatu hari aku lupa cara tersenyum, semoga ada seseorang yang mengajakku hujan-hujanan untuk melupakan semua masalah yang kumiliki! Oh… Aruniya tersenyum.","",762],["0aef7aa362e93d3121dfabdd5e1b66e7",11,"Jam pulang sekolah 15.30. Aruniya berlari riang di jalan sekolah. Cerah! Matahari bersinar.","",762],["76b1791eb8abe19dca9a244a8d244bf3",12,"Aruniya membuka payung kuningnya: tara! Click! Huft!","",762],["d2c5966c5cd54709b87f98949a0a7a05",13,"Aruniya tersenyum, lalu berlari keluar, drap drap, splash!","",762],["3d19aecf17fad1d83c3da51a6c0446be",14,"Teman-teman menyapa Aruniya di gerbang sekolah: Yo! Oh! Heya!","",762],["22ae6daef1a5edfce114054fc8f8ae38",15,"Bayangan Mentari tersenyum di samping Aruniya, woosh. Hujan mungkin akan datang lagi, namun kini aku tau…","",762],["e43e3beb1bf6cd99a49f4db7d297a044",16,"Aku tidak harus berhenti berjalan hanya karena langit sedang menangis. Peluk hujan, peluk mentari… Aruniya tersenyum, hehehe.","",762]]}
+    };
+  }
+  ch() { return Number(this.state.ch ?? this.props.chapter ?? 1) || 1; }
+  sound() { return this.state.sound ?? this.props.soundState ?? 'tanya'; }
+  vol() { return this.state.vol ?? 0.8; }
+  plan(n) {
+    const T = {
+      hujan: ['aeaf47bb5357ce3fc80f714bc28095f5', 'afa4e687246ccd78e49acd8ae67e1f0d'],
+      ramai: ['6ecfc55868233044b8194ac7bb0cacdd', '594dbdf33ef1ca45929cbc4d150ed712'],
+      ketuk: ['d60e11ea5da4bab1c46afffeee1a10c9', 'f3a383d5b9786d7f4de363eb17cd9f5e'],
+      tawa: ['55b44feca8d655b23dca5fb4bb02aa85', '22b1eec61cb0e12ed4b17e39e9b70805']
+    };
+    const r = (a, b) => { const o = []; for (let i = a; i <= b; i++) o.push(String(i)); return o; };
+    return ({
+      1: { hujan: { ids: T.hujan, gain: 0.6, panels: r(2, 8), cue: 'Hujan' } },
+      2: { ramai: { ids: T.ramai, gain: 0.5, panels: r(1, 4), cue: 'Kelas ramai' } },
+      3: { ketuk: { ids: T.ketuk, gain: 0.8, panels: r(1, 3), cue: 'Ketukan layar HP' } },
+      4: { tawa: { ids: T.tawa, gain: 0.7, panels: ['8'], cue: 'Tawa mengejek' } },
+      5: {}
+    })[n] || {};
+  }
+  src(ids) {
+    const a = document.createElement('audio');
+    return '/_blob/' + (a.canPlayType('audio/webm; codecs="opus"') ? ids[0] : ids[1]);
+  }
+  unlock() {
+    if (this.unlocked === this.ch()) return;
+    this.unlocked = this.ch();
+    const plan = this.plan(this.ch());
+    Object.keys(plan).forEach((k) => {
+      const p = plan[k];
+      const a = new Audio(this.src(p.ids)); a.preload = 'auto'; a.loop = true; a.volume = 0; a.muted = true;
+      const tr = { a, p, fade: null, on: false };
+      this.trk[k] = tr;
+      a.play().then(() => {
+        if (!tr.on) { a.pause(); a.currentTime = 0; }
+        a.muted = false; this.sync();
+      }).catch(() => { a.muted = false; });
+    });
+  }
+  fade(k, target, after) {
+    const tr = this.trk[k]; if (!tr) return;
+    clearInterval(tr.fade);
+    tr.fade = setInterval(() => {
+      const a = tr.a, d = target - a.volume;
+      if (Math.abs(d) < 0.05) { a.volume = target; clearInterval(tr.fade); if (after) after(); }
+      else a.volume = Math.max(0, Math.min(1, a.volume + Math.sign(d) * 0.05));
+    }, 50);
+  }
+  sync(resume) {
+    if (this.sound() !== 'nyala') return;
+    Object.keys(this.trk).forEach((k) => {
+      const tr = this.trk[k], { a, p } = tr;
+      const on = p.panels.some((x) => this.vis[x]);
+      if (on && (!tr.on || resume)) {
+        if (!tr.on) a.currentTime = 0;
+        tr.on = true;
+        a.play().catch(() => {});
+        this.setCue(p.cue);
+        this.fade(k, p.gain * this.vol());
+      } else if (!on && tr.on) {
+        tr.on = false;
+        this.fade(k, 0, () => a.pause());
+      }
+    });
+  }
+  pauseAll() { Object.values(this.trk || {}).forEach((tr) => { clearInterval(tr.fade); tr.a.pause(); tr.on = false; }); }
+  setCue(text) {
+    this.setState({ cue: text, live: true });
+    clearTimeout(this.cueT);
+    this.cueT = setTimeout(() => this.setState({ live: false }), 3500);
+  }
+  video(el, on) {
+    const v = el && el.querySelector('video'); if (!v) return;
+    v.muted = true;
+    if (on && !this.reduce) v.play().catch(() => {}); else v.pause();
+  }
+  observe() {
+    if (!('IntersectionObserver' in window)) return;
+    const els = Object.values(this.els || {}).filter(Boolean);
+    if (this.io && this.seen && els.length === this.seen.size && els.every((e) => this.seen.has(e))) return;
+    if (this.io) this.io.disconnect();
+    this.seen = new Set(els);
+    this.io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        this.vis[en.target.getAttribute('data-p')] = en.isIntersecting;
+        this.video(en.target, en.isIntersecting);
+      });
+      this.sync();
+    }, { threshold: 0, rootMargin: '-8% 0px -8% 0px' });
+    els.forEach((e) => this.io.observe(e));
+  }
+  goTo(n) {
+    if (n < 1 || n > 5 || n === this.ch()) return;
+    this.pauseAll(); this.trk = {}; this.unlocked = 0; this.vis = {}; this.els = {};
+    this.setState({ ch: n, showMenu: false, prog: 0, cue: null, live: false });
+    try { window.scrollTo(0, 0); } catch (e) {}
+    if (this.sound() === 'nyala') setTimeout(() => { this.unlock(); this.sync(); }, 80);
+  }
+  panelList(n, captions) {
+    if (!this.els) this.els = {};
+    if (!this.refFns) this.refFns = {};
+    const rows = this.data().panels[n] || [];
+    return rows.map(([id, num, alt, cap, h], i) => {
+      const key = n + '-' + num;
+      if (!this.refFns[key]) this.refFns[key] = (el) => { if (el) this.els[key] = el; else delete this.els[key]; };
+      return { n: String(num), src: '/_blob/' + id, alt, cap, h: h + 'px', showCap: captions && !!cap, hasVideo: n === 4 && num === 2, loading: i < 3 ? 'eager' : 'lazy', ref: this.refFns[key] };
+    });
+  }
+  renderVals() {
+    const pick = this.state.theme ?? this.props.theme ?? 'sistem';
+    const dark = pick === 'gelap' || (pick === 'sistem' && this.state.sysDark !== false);
+    const t = dark
+      ? { bg: '#121719', sf: '#1a2124', sk: '#222b2f', ln: '#2f3a3f', fg: '#f2ece2', sec: '#c3c8c4', act: '#f0c36a', btn: '#f0c36a', btnfg: '#2a1e17', bar: 'rgba(18,23,25,.9)', scheme: 'dark' }
+      : { bg: '#faf6ef', sf: '#ffffff', sk: '#f1e9dc', ln: '#e6dccb', fg: '#2a1e17', sec: '#5b4a3e', act: '#9a2a26', btn: '#b3322d', btnfg: '#ffffff', bar: 'rgba(250,246,239,.92)', scheme: 'light' };
+    const setTheme = (v) => { this.setState({ theme: v }); try { localStorage.setItem('phpm-tema', v); } catch (e) {} };
+    const themeOpts = [['sistem', 'Ikuti HP'], ['terang', 'Mentari'], ['gelap', 'Hujan']].map(([v, label]) => {
+      const sel = pick === v;
+      return { label, sel, pick: () => setTheme(v), bg: sel ? t.sf : 'transparent', fg: sel ? t.fg : t.sec, sh: sel ? '0 1px 2px rgba(0,0,0,.12), 0 2px 8px rgba(0,0,0,.10)' : 'none' };
+    });
+    const view = this.state.view ?? this.props.view ?? 'baca';
+    const akhir = view === 'akhir';
+    const n = akhir ? 5 : this.ch();
+    const D = this.data();
+    const panels = this.panelList(n, this.state.captions ?? this.props.captions ?? false);
+    const plan = this.plan(n);
+    const hasSound = Object.keys(plan).length > 0;
+    const sound = this.sound();
+    const soundOn = sound === 'nyala';
+    const captions = this.state.captions ?? this.props.captions ?? false;
+    const bars = this.state.bars ?? true;
+    const prog = this.state.prog ?? 0;
+    const chapters = D.meta.map(([title, id], i) => ({
+      n: i + 1, title, thumb: '/_blob/' + id, go: () => this.goTo(i + 1),
+      current: i + 1 === n ? 'page' : 'false', ring: i + 1 === n ? '0 0 0 2px ' + t.act : 'none', op: i + 1 === n ? 1 : 0.8
+    }));
+    const asks = {
+      1: 'Suara hujan ikut terdengar saat kamu sampai di panel 2 sampai 8.',
+      2: 'Riuh kelas ikut terdengar di panel 1 sampai 4.',
+      3: 'Ketukan layar HP ikut terdengar di panel 1 sampai 3.',
+      4: 'Satu panel punya suara tawa, dan hujan di panel 2 bergerak.'
+    };
+    const nx = n < 5 ? chapters[n] : null;
+    return {
+      t, themeOpts, chapters,
+      overline: 'CHAPTER ' + n + ' / 5',
+      titleText: D.meta[n - 1][0],
+      isBaca: view === 'baca', isMemuat: view === 'memuat', isGagal: view === 'gagal', isTidakAda: view === 'tidakada', isAkhir: akhir,
+      soundOn, soundNotOn: !soundOn, showAsk: sound === 'tanya' && hasSound, askText: asks[n] || '',
+      soundLabel: soundOn ? 'Matikan suara' : 'Nyalakan suara',
+      cueText: hasSound ? (this.state.cue ?? 'Suara menyala · menunggu panel yang bersuara') : 'Chapter ini tanpa suara',
+      dot: this.state.live ? t.act : t.ln,
+      volPct: Math.round(this.vol() * 100),
+      setVol: (e) => {
+        const v = Number(e.target.value) / 100; this.setState({ vol: v });
+        Object.values(this.trk).forEach((tr) => { if (tr.on) { clearInterval(tr.fade); tr.a.volume = tr.p.gain * v; } });
+      },
+      enableSound: () => { this.setState({ sound: 'nyala' }); this.unlock(); setTimeout(() => this.sync(), 80); },
+      declineSound: () => this.setState({ sound: 'mati' }),
+      toggleSound: () => {
+        if (soundOn) { this.pauseAll(); this.setState({ sound: 'mati' }); }
+        else { this.setState({ sound: 'nyala' }); this.unlock(); setTimeout(() => this.sync(), 80); }
+      },
+      showSettings: !!this.state.showSettings,
+      toggleSettings: () => this.setState({ showSettings: !this.state.showSettings }),
+      captions, toggleCaptions: () => this.setState({ captions: !captions }),
+      capTrack: captions ? t.act : (dark ? '#3c484d' : '#d9cdb9'),
+      capKnob: captions ? '19px' : '3px',
+      toggleBars: () => this.setState({ bars: !bars, showMenu: false, showSettings: false }),
+      barTop: bars ? 'none' : 'translateY(-100%)', barBottom: bars ? 'none' : 'translateY(100%)',
+      showMenu: !!this.state.showMenu, toggleMenu: () => this.setState({ showMenu: !this.state.showMenu }),
+      progPct: Math.round(prog * 100), progW: (prog * 100).toFixed(1) + '%',
+      loadText: 'Menyiapkan ' + panels.length + ' panel Chapter ' + n + '…',
+      retry: () => { this.setState({ view: 'memuat' }); clearTimeout(this.loadT); this.loadT = setTimeout(() => this.setState({ view: 'baca' }), 1400); },
+      endTitle: 'Akhir Chapter ' + n,
+      hasNext: !!nx, isLast: !nx, next: nx || { n: '', title: '', thumb: '' },
+      goNext: () => this.goTo(n + 1), goPrev: () => this.goTo(n - 1), goFirst: () => { this.setState({ view: 'baca' }); this.goTo(1); },
+      noPrev: n <= 1, noNext: n >= 5, prevOp: n <= 1 ? 0.3 : 1, nextOp: n >= 5 ? 0.3 : 1,
+      panels
+    };
+  }
+}
+</script>
+</body>
+</html>

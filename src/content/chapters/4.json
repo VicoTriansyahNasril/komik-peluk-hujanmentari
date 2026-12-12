@@ -1,0 +1,85 @@
+{
+  "nomor": 4,
+  "judul": "Embrace the cloud, embrace the darkness",
+  "status": "terbit",
+  "thumbnail": "../../assets/thumb/chapter-4.jpg",
+  "kartuSuara": "Satu panel punya suara tawa, dan hujan di panel 2 bergerak.",
+  "panel": [
+    {
+      "nomor": 1,
+      "gambar": "../../assets/komik/chapter-4/panel-01.webp",
+      "alt": "Peringatan fiksi. Pulang sekolah, hujan deras: Srahhhh! Wajah Aruniya basah oleh hujan."
+    },
+    {
+      "nomor": 2,
+      "gambar": "../../assets/komik/chapter-4/panel-02.webp",
+      "alt": "Aruniya berdiri sendirian di balkon sekolah, membelakangi pembaca, memandangi hujan.",
+      "animasi": "hujan"
+    },
+    {
+      "nomor": 3,
+      "gambar": "../../assets/komik/chapter-4/panel-03.webp",
+      "alt": "Judul dan \"by Alika\". Hmmm… Entah kenapa, aku merasa… Buku penuh coretan merah dan nilai jelek."
+    },
+    {
+      "nomor": 4,
+      "gambar": "../../assets/komik/chapter-4/panel-04.webp",
+      "alt": "\"Kayaknya, semua itu udah gak ada gunanya lagi deh…\" \"Pikiranku terus kacau…\" Langkah kaki, tap tap."
+    },
+    {
+      "nomor": 5,
+      "gambar": "../../assets/komik/chapter-4/panel-05.webp",
+      "alt": "Mentari: \"Heya… lagi sendiri aja nih!\" Mereka duduk di bangku taman di bawah hujan."
+    },
+    {
+      "nomor": 6,
+      "gambar": "../../assets/komik/chapter-4/panel-06.webp",
+      "alt": "Sigh… \"Aku tau setiap hari masalah sering timbul… Tapi aku merasa aku tidak berkembang.\""
+    },
+    {
+      "nomor": 7,
+      "gambar": "../../assets/komik/chapter-4/panel-07.webp",
+      "alt": "\"Suara ini… berisik sekali…\" \"Sejak kecil, aku selalu menyembunyikan emosiku…\" \"Dan sekarang, itu jadi sesak sekali…\""
+    },
+    {
+      "nomor": 8,
+      "gambar": "../../assets/komik/chapter-4/panel-08.webp",
+      "alt": "\"Tekanan ini… perlahan menghancurkanku.\" Aruniya kecil dikelilingi bayangan hitam bermata.",
+      "teksSuara": "[suara: tawa mengejek]"
+    },
+    {
+      "nomor": 9,
+      "gambar": "../../assets/komik/chapter-4/panel-09.webp",
+      "alt": "Aruniya bercerita panjang, bla bla. Mentari mendengar sambil tersenyum."
+    },
+    {
+      "nomor": 10,
+      "gambar": "../../assets/komik/chapter-4/panel-10.webp",
+      "alt": "\"Dia tidak pergi…?\" Mentari tetap duduk di bangku. \"Dia mendengarkanku…\""
+    },
+    {
+      "nomor": 11,
+      "gambar": "../../assets/komik/chapter-4/panel-11.webp",
+      "alt": "Mentari: \"Gimana kalau kamu coba membicarakannya pada guru BK?\" Hm… Aruniya mengangguk."
+    },
+    {
+      "nomor": 12,
+      "gambar": "../../assets/komik/chapter-4/panel-12.webp",
+      "alt": "Bimbingan Konseling: mereka bercerita ke guru BK, yang mengacungkan jempol lalu menepuk kepala Aruniya."
+    },
+    {
+      "nomor": 13,
+      "gambar": "../../assets/komik/chapter-4/panel-13.webp",
+      "alt": "Mentari dan Aruniya saling berhadapan, tersenyum dalam cahaya keemasan."
+    }
+  ],
+  "suara": [
+    {
+      "trek": "tawa-mengejek",
+      "dari": 8,
+      "sampai": 8,
+      "gain": 0.7,
+      "cue": "Tawa mengejek"
+    }
+  ]
+}

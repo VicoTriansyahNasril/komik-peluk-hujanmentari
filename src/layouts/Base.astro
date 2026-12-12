@@ -1,0 +1,59 @@
+---
+import { Font } from 'astro:assets';
+import '@/styles/global.css';
+
+interface Props {
+  judul: string;
+  deskripsi?: string;
+}
+
+const DESKRIPSI =
+  'Webtoon 5 chapter karya Alika tentang Aruniya dan Mentari: gagal itu wajar, dan minta tolong bukan tanda lemah. Baca gratis, dengan suara.';
+const { judul, deskripsi = DESKRIPSI } = Astro.props;
+const kanonik = new URL(Astro.url.pathname, Astro.site);
+const og = new URL('/og.jpg', Astro.site);
+---
+<!doctype html>
+<html lang="id" data-theme="light" data-teks-suara="off" data-suara="tanya">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Satu-satunya inline script: pasang tema sebelum halaman digambar agar tidak berkedip. -->
+    <script is:inline>
+      (() => {
+        const d = document.documentElement;
+        try {
+          const p = localStorage.getItem('phpm-tema') ?? 'sistem';
+          const gelap =
+            p === 'gelap' || (p === 'sistem' && matchMedia('(prefers-color-scheme: dark)').matches);
+          d.dataset.theme = gelap ? 'dark' : 'light';
+          d.dataset.teksSuara = localStorage.getItem('phpm-teks-suara') === '1' ? 'on' : 'off';
+          d.dataset.suara = localStorage.getItem('phpm-suara') ?? 'tanya';
+          if (sessionStorage.getItem('phpm-pembuka') === '1') d.dataset.pembuka = 'selesai';
+        } catch {}
+      })();
+    </script>
+    <title>{judul}</title>
+    <meta name="description" content={deskripsi} />
+    <link rel="canonical" href={kanonik} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#faf6ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121719" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:site_name" content="Peluk Hujan, Peluk Mentari" />
+    <meta property="og:title" content={judul} />
+    <meta property="og:description" content={deskripsi} />
+    <meta property="og:url" content={kanonik} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-geist" preload={[{ weight: 400 }]} />
+    <Font cssVariable="--font-geist-mono" />
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

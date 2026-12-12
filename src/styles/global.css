@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+  --color-btn: var(--btn);
+  --color-btn-fg: var(--btn-fg);
+  --color-bar: var(--bar);
+  --color-switch-off: var(--switch-off);
+  --color-caption: var(--caption-bg);
+  --color-panel: var(--panel-bg);
+  --ease-lembut: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-sampul: 0 28px 60px -28px rgb(0 0 0 / 0.6);
+  --shadow-segmen: 0 1px 2px rgb(0 0 0 / 0.12), 0 2px 8px rgb(0 0 0 / 0.1);
+}
+
+:root {
+  --bg: #faf6ef;
+  --surface: #ffffff;
+  --sunken: #f1e9dc;
+  --line: #e6dccb;
+  --fg: #2a1e17;
+  --fg-muted: #5b4a3e;
+  --accent: #9a2a26;
+  --btn: #b3322d;
+  --btn-fg: #ffffff;
+  --bar: rgb(250 246 239 / 0.9);
+  --switch-off: #d9cdb9;
+  --caption-bg: rgb(18 23 25 / 0.82);
+  --panel-bg: #ffffff;
+  --hero-opacity: 0.35;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #121719;
+  --surface: #1a2124;
+  --sunken: #222b2f;
+  --line: #2f3a3f;
+  --fg: #f2ece2;
+  --fg-muted: #c3c8c4;
+  --accent: #f0c36a;
+  --btn: #f0c36a;
+  --btn-fg: #2a1e17;
+  --bar: rgb(18 23 25 / 0.88);
+  --switch-off: #3c484d;
+  --hero-opacity: 0.5;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply min-h-dvh bg-bg font-sans text-[14px] leading-normal text-fg antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  /* Teks suara di panel hanya tampil bila pembaca menyalakannya (atribut dipasang oleh store). */
+  [data-teks-suara="off"] .teks-suara {
+    display: none;
+  }
+
+  /* Kartu "Dengar hujannya juga?" hanya untuk yang belum memilih — disembunyikan sebelum dicat. */
+  :root:not([data-suara="tanya"]) .kartu-suara {
+    display: none;
+  }
+}
+
+/* Layar pembuka: timeline lewat CSS supaya tetap jalan meski JavaScript gagal dimuat. */
+@keyframes pembuka-masuk {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pembuka-keluar {
+  to {
+    opacity: 0;
+    filter: blur(8px);
+    visibility: hidden;
+  }
+}
+
+.pembuka {
+  animation: pembuka-keluar 600ms ease 2400ms forwards;
+}
+
+.pembuka-isi {
+  opacity: 0;
+  animation: pembuka-masuk 800ms var(--ease-lembut) 60ms forwards;
+}
+
+.pembuka[data-keluar] {
+  animation: pembuka-keluar 600ms ease forwards;
+}
+
+[data-pembuka="selesai"] .pembuka {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pembuka,
+  .pembuka[data-keluar] {
+    animation: pembuka-keluar 1ms linear 1600ms forwards;
+  }
+
+  .pembuka-isi {
+    opacity: 1;
+    animation: none;
+  }
+}
+
+.hero-latar {
+  opacity: var(--hero-opacity);
+  mask-image: linear-gradient(#000 35%, transparent);
+}
+
+.scrollbar-tipis {
+  scrollbar-width: thin;
+}

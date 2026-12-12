@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Peluk Hujan, Peluk Mentari · Beranda</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/neuronworks/styles.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="--bg: {{t.bg}}; --sf: {{t.sf}}; --sk: {{t.sk}}; --ln: {{t.ln}}; --fg: {{t.fg}}; --sec: {{t.sec}}; --act: {{t.act}}; --btn: {{t.btn}}; --btnfg: {{t.btnfg}}; --bar: {{t.bar}}; color-scheme: {{t.scheme}}; width: 100%; background: var(--bg, #121719); color: var(--fg, #f2ece2); font-family: 'Geist', -apple-system, 'Segoe UI', sans-serif; font-size: 14px; line-height: 1.5">
+
+<sc-if value="{{introOn}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Pembuka" onClick="{{skipIntro}}" style="position: fixed; inset: 0; z-index: 50; background: var(--bg, #121719); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px; box-sizing: border-box; cursor: pointer; opacity: {{introBgOp}}; filter: blur({{introBlur}}); transition: opacity .6s ease, filter .6s ease">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center; opacity: {{introOp}}; transform: translateY({{introY}}); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1)">
+<sc-if value="{{dark}}" hint-placeholder-val="{{ true }}"><img src="/_blob/65900f67fa2fe40027bbffb5caefc540" alt="Universitas Pendidikan Indonesia" style="height: 44px; width: auto"></sc-if>
+<sc-if value="{{light}}" hint-placeholder-val="{{ false }}"><img src="/_blob/94643c2cd2039c3581b830457e0fabe0" alt="Universitas Pendidikan Indonesia" style="height: 44px; width: auto"></sc-if>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .24em; color: var(--sec, #c3c8c4)">KARYA</span>
+<span style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: var(--fg, #f2ece2)">Salmalika Savita</span>
+<span style="font-size: 13px; color: var(--sec, #c3c8c4)">Pendidikan Multimedia · UPI Kampus Cibiru</span>
+</div>
+</div>
+<button onClick="{{skipIntro}}" style="position: absolute; bottom: 28px; font: inherit; font-size: 13px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--ln, #2f3a3f); background: transparent; color: var(--sec, #c3c8c4); cursor: pointer; opacity: {{introOp}}; transition: opacity .8s ease">Lewati</button>
+</div>
+</sc-if>
+<header style="position: sticky; top: 0; z-index: 5; background: var(--bar, rgba(18,23,25,.86)); backdrop-filter: blur(16px) saturate(1.3); border-bottom: 1px solid var(--ln, #2f3a3f)">
+<div style="max-width: 680px; margin: 0 auto; padding: 8px 16px; min-height: 56px; box-sizing: border-box; display: flex; align-items: center; gap: 12px">
+<a href="#top" style="flex-grow: 1; min-width: 0; color: inherit; text-decoration: none; font-family: 'Geist Mono', monospace; font-size: 11.5px; font-weight: 500; letter-spacing: .14em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">PELUK HUJAN, PELUK MENTARI</a>
+<div role="group" aria-label="Tema tampilan" style="display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--sk, #222b2f)">
+<sc-for list="{{themeOpts}}" as="o" hint-placeholder-count="3">
+<button onClick="{{o.pick}}" aria-label="{{o.label}}" aria-pressed="{{o.sel}}" title="{{o.label}}" style="width: 38px; height: 38px; border: 0; border-radius: 999px; display: grid; place-items: center; cursor: pointer; background: {{o.bg}}; color: {{o.fg}}; box-shadow: {{o.sh}}">
+<sc-if value="{{o.isSys}}" hint-placeholder-val="{{ false }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></sc-if>
+<sc-if value="{{o.isLight}}" hint-placeholder-val="{{ false }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></sc-if>
+<sc-if value="{{o.isDark}}" hint-placeholder-val="{{ false }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a3.5 3.5 0 0 1-.5 7z"/><path d="M8 19.5l-1 2M12 19.5l-1 2M16 19.5l-1 2"/></svg></sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+</header>
+
+<sc-if value="{{isMemuat}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="max-width: 680px; margin: 0 auto; padding: 40px 20px 56px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div aria-hidden="true" style="width: 240px; height: 427px; border-radius: 18px; background: var(--sk, #222b2f)"></div>
+<span style="font-size: 12.5px; color: var(--sec, #c3c8c4)">Menyiapkan sampul dan daftar chapter…</span>
+<div style="height: 32px; width: 300px; max-width: 80%; border-radius: 10px; background: var(--sk, #222b2f)"></div>
+<div style="height: 13px; width: 92%; border-radius: 6px; background: var(--sk, #222b2f)"></div>
+<div style="height: 13px; width: 80%; border-radius: 6px; background: var(--sk, #222b2f)"></div>
+<div style="height: 52px; width: 200px; margin-top: 10px; border-radius: 999px; background: var(--sk, #222b2f)"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{notMemuat}}" hint-placeholder-val="{{ true }}">
+<section id="top" style="position: relative; overflow: hidden">
+<img src="/_blob/c8290690dfda328523f3b4941947776d" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(44px) saturate(1.1); opacity: {{t.blurOp}}; transform: scale(1.3); -webkit-mask-image: linear-gradient(#000 35%, transparent); mask-image: linear-gradient(#000 35%, transparent)">
+<div style="position: relative; max-width: 680px; margin: 0 auto; padding: 40px 20px 36px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
+<img src="/_blob/c8290690dfda328523f3b4941947776d" alt="Sampul: Aruniya berdiri di bawah langit hujan, dengan judul Peluk Hujan, Peluk Mentari berwarna emas" style="width: 240px; height: 427px; object-fit: cover; border-radius: 18px; border: 1px solid var(--ln, #2f3a3f); box-shadow: 0 28px 60px -28px rgba(0,0,0,.6)">
+<h1 style="margin: 8px 0 0; font-size: clamp(30px, 6vw, 40px); line-height: 1.08; font-weight: 600; letter-spacing: -0.03em">Peluk Hujan, Peluk Mentari</h1>
+<p style="margin: 0; font-size: 13px; color: var(--sec, #c3c8c4)">Karya <span style="color: var(--fg, #f2ece2); font-weight: 500">Alika</span> · 5 chapter, tamat · dengan suara</p>
+<p style="margin: 0; font-size: 15.5px; line-height: 1.65; color: var(--sec, #c3c8c4); max-width: 540px">Di tengah riuhnya kehidupan sekolah, Aruniya menemukan pelarian kecil melalui doodle dan gambar-gambar sederhana yang sering ia buat. Hingga suatu hari, ia bertemu Mentari, gadis misterius yang hadir di tengah derasnya hujan dan perlahan membawa warna baru dalam hari-harinya. Bersama Mentari, akankah Aruniya menemukan cahaya di balik mendung yang selama ini menyelimuti hatinya?</p>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 6px">
+<sc-if value="{{isLanjut}}" hint-placeholder-val="{{ true }}">
+<a href="Reader.dc.html" style="min-height: 54px; padding: 0 30px; border-radius: 999px; background: var(--btn, #f0c36a); color: var(--btnfg, #2a1e17); text-decoration: none; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Lanjutkan Chapter 2</a>
+<a href="Reader.dc.html" style="min-height: 44px; padding: 0 12px; display: flex; align-items: center; color: var(--sec, #c3c8c4); font-size: 13px; text-decoration: none">atau mulai dari Chapter 1</a>
+</sc-if>
+<sc-if value="{{isBaru}}" hint-placeholder-val="{{ false }}">
+<a href="Reader.dc.html" style="min-height: 54px; padding: 0 34px; border-radius: 999px; background: var(--btn, #f0c36a); color: var(--btnfg, #2a1e17); text-decoration: none; display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>Mulai Baca</a>
+</sc-if>
+</div>
+</div>
+</section>
+
+<main style="max-width: 680px; margin: 0 auto; padding: 8px 20px 48px; display: flex; flex-direction: column; gap: 40px">
+
+<section id="chapter" aria-labelledby="ch-h" style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px">
+<h2 id="ch-h" style="margin: 0; flex-grow: 1; padding-left: 12px; border-left: 3px solid var(--act, #f0c36a); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2">Semua Chapter</h2>
+<span style="font-size: 13px; color: var(--sec, #c3c8c4)">5 dari 5 terbit</span>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<sc-for list="{{chapters}}" as="c" hint-placeholder-count="5">
+<li style="border-top: 1px solid {{c.line}}">
+<sc-if value="{{c.ready}}" hint-placeholder-val="{{ true }}">
+<a href="Reader.dc.html" style="display: flex; align-items: center; gap: 14px; padding: 12px 0; color: inherit; text-decoration: none">
+<img src="{{c.thumb}}" alt="" style="width: min(120px, 27%); aspect-ratio: 120 / 82; height: auto; object-fit: cover; border-radius: 10px; flex-shrink: 0; opacity: {{c.imgOp}}">
+<span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .1em; color: var(--sec, #c3c8c4)">CHAPTER {{c.n}}</span>
+<span style="font-size: 15px; font-weight: 600; line-height: 1.3">{{c.title}}</span>
+<span style="font-size: 12.5px; color: {{c.statusColor}}">{{c.status}}</span>
+<sc-if value="{{c.hasProg}}" hint-placeholder-val="{{ false }}"><span role="progressbar" aria-label="Progres chapter" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" style="display: block; height: 3px; max-width: 160px; border-radius: 999px; background: var(--sk, #222b2f); overflow: hidden"><span style="display: block; height: 100%; width: 40%; background: var(--act, #f0c36a)"></span></span></sc-if>
+</span>
+<span style="flex-shrink: 0; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{c.ctaLine}}; display: flex; align-items: center; font-size: 13px; font-weight: 500">{{c.cta}}</span>
+</a>
+</sc-if>
+<sc-if value="{{c.soon}}" hint-placeholder-val="{{ false }}">
+<div aria-disabled="true" style="display: flex; align-items: center; gap: 14px; padding: 12px 0">
+<span aria-hidden="true" style="width: min(120px, 27%); aspect-ratio: 120 / 82; height: auto; border-radius: 10px; flex-shrink: 0; background: var(--sk, #222b2f); display: grid; place-items: center; color: var(--sec, #c3c8c4)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16a4 4 0 0 1-.6-8A6 6 0 0 1 18 9a3.5 3.5 0 0 1-.5 7z"/></svg></span>
+<span style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: .1em; color: var(--sec, #c3c8c4)">CHAPTER {{c.n}}</span>
+<span style="font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--sec, #c3c8c4)">{{c.title}}</span>
+</span>
+<span style="flex-shrink: 0; font-size: 12.5px; color: var(--sec, #c3c8c4)">Segera hadir</span>
+</div>
+</sc-if>
+</li>
+</sc-for>
+</ol>
+</section>
+
+<section aria-labelledby="tokoh-h" style="display: flex; flex-direction: column; gap: 14px">
+<h2 id="tokoh-h" style="margin: 0; padding-left: 12px; border-left: 3px solid var(--act, #f0c36a); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2">Tokoh</h2>
+<div style="display: flex; gap: 16px; align-items: flex-end; padding: 20px 20px 0; border-radius: 20px; background: var(--sf, #1a2124); border: 1px solid var(--ln, #2f3a3f); overflow: hidden">
+<img src="/_blob/99043439662e45ca8e3e99b3f7b196ed" alt="Aruniya dengan jaket merah, rok abu-abu kehijauan, dan jepit rambut senyum kuning" style="width: 130px; height: 214px; object-fit: contain; object-position: bottom; flex-shrink: 0">
+<div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding-bottom: 20px">
+<span style="font-size: 17px; font-weight: 600">Aruniya</span>
+<span style="font-size: 12.5px; color: var(--sec, #c3c8c4)">17 tahun · Kelas XI IPS</span>
+<p style="margin: 0; font-size: 13.5px; color: var(--sec, #c3c8c4)">Pendiam dan suka menggambar. Doodle adalah caranya kabur sebentar dari nilai, perbandingan, dan suara-suara di kepalanya.</p>
+</div>
+</div>
+<div style="display: flex; gap: 16px; align-items: flex-end; padding: 20px 20px 0; border-radius: 20px; background: var(--sf, #1a2124); border: 1px solid var(--ln, #2f3a3f); overflow: hidden">
+<img src="/_blob/16a10477c3c0b38ea1a01b6613b7f585" alt="Mentari berlari dengan jas hujan biru muda, rambut pirang bergelombang, dan kacamata bulat" style="width: 130px; height: 214px; object-fit: cover; object-position: top; border-radius: 12px 12px 0 0; flex-shrink: 0">
+<div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding-bottom: 20px">
+<span style="font-size: 17px; font-weight: 600">Mentari</span>
+<span style="font-size: 12.5px; color: var(--sec, #c3c8c4)">Jas hujan biru muda · selalu tertawa</span>
+<p style="margin: 0; font-size: 13.5px; color: var(--sec, #c3c8c4)">Gadis spontan yang jatuh dari pohon, menertawakan payung rusak, lalu mengajak menerobos hujan. Siapa dia sebenarnya?</p>
+</div>
+</div>
+</section>
+
+</main>
+</sc-if>
+
+<footer style="border-top: 1px solid var(--ln, #2f3a3f)">
+<div style="max-width: 680px; margin: 0 auto; padding: 24px 20px 28px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; font-size: 12.5px; color: var(--sec, #c3c8c4)">
+<sc-if value="{{dark}}" hint-placeholder-val="{{ true }}"><img src="/_blob/65900f67fa2fe40027bbffb5caefc540" alt="Universitas Pendidikan Indonesia" style="height: 28px; width: auto; opacity: .8"></sc-if>
+<sc-if value="{{light}}" hint-placeholder-val="{{ false }}"><img src="/_blob/94643c2cd2039c3581b830457e0fabe0" alt="Universitas Pendidikan Indonesia" style="height: 28px; width: auto"></sc-if>
+<span>© 2026 Salmalika Savita (Alika) · Tugas akhir Pendidikan Multimedia, UPI Kampus Cibiru</span>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["sistem","terang","gelap"],"default":"sistem"},"view":{"editor":"enum","options":["lanjut","baru","memuat"],"default":"lanjut"},"intro":{"editor":"enum","options":["animasi","selalu","tahan","mati"],"default":"animasi"},"$preview":{"width":1280,"height":2280}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    try {
+      this.mq = window.matchMedia('(prefers-color-scheme: dark)');
+      this.onMq = () => this.setState({ sysDark: this.mq.matches });
+      this.onMq();
+      this.mq.addEventListener('change', this.onMq);
+    } catch (e) {}
+    if (this.props.theme == null) {
+      try { const s = localStorage.getItem('phpm-tema'); if (s) this.setState({ theme: s }); } catch (e) {}
+    }
+    this.startIntro();
+  }
+  startIntro() {
+    const mode = this.props.intro ?? 'animasi';
+    if (mode === 'mati') { this.setState({ intro: 'gone' }); return; }
+    if (mode === 'tahan') { this.setState({ intro: 'show' }); return; }
+    let seen = false;
+    if (mode !== 'selalu') { try { seen = sessionStorage.getItem('phpm-pembuka') === '1'; } catch (e) {} }
+    if (seen) { this.setState({ intro: 'gone' }); return; }
+    let reduce = false;
+    try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    this.setState({ intro: 'enter' });
+    this.introT = [
+      setTimeout(() => this.setState({ intro: 'show' }), 60),
+      setTimeout(() => this.leaveIntro(), reduce ? 1600 : 2400)
+    ];
+  }
+  leaveIntro() {
+    if (this.state.intro === 'leave' || this.state.intro === 'gone') return;
+    (this.introT || []).forEach(clearTimeout);
+    this.setState({ intro: 'leave' });
+    try { sessionStorage.setItem('phpm-pembuka', '1'); } catch (e) {}
+    this.introT = [setTimeout(() => this.setState({ intro: 'gone' }), 650)];
+  }
+  componentWillUnmount() {
+    (this.introT || []).forEach(clearTimeout);
+    try { this.mq.removeEventListener('change', this.onMq); } catch (e) {}
+  }
+  renderVals() {
+    const pick = this.state.theme ?? this.props.theme ?? 'sistem';
+    const dark = pick === 'gelap' || (pick === 'sistem' && this.state.sysDark !== false);
+    const t = dark
+      ? { bg: '#121719', sf: '#1a2124', sk: '#222b2f', ln: '#2f3a3f', fg: '#f2ece2', sec: '#c3c8c4', act: '#f0c36a', btn: '#f0c36a', btnfg: '#2a1e17', bar: 'rgba(18,23,25,.86)', blurOp: 0.5, scheme: 'dark' }
+      : { bg: '#faf6ef', sf: '#ffffff', sk: '#f1e9dc', ln: '#e6dccb', fg: '#2a1e17', sec: '#5b4a3e', act: '#9a2a26', btn: '#b3322d', btnfg: '#ffffff', bar: 'rgba(250,246,239,.88)', blurOp: 0.35, scheme: 'light' };
+    const setTheme = (v) => { this.setState({ theme: v }); try { localStorage.setItem('phpm-tema', v); } catch (e) {} };
+    const themeOpts = [['sistem', 'Ikuti tema HP'], ['terang', 'Mode terang (mentari)'], ['gelap', 'Mode gelap (hujan)']].map(([v, label]) => {
+      const sel = pick === v;
+      return { label, sel, pick: () => setTheme(v), isSys: v === 'sistem', isLight: v === 'terang', isDark: v === 'gelap', bg: sel ? t.sf : 'transparent', fg: sel ? t.fg : t.sec, sh: sel ? '0 1px 2px rgba(0,0,0,.12), 0 2px 8px rgba(0,0,0,.10)' : 'none' };
+    });
+    const view = this.props.view ?? 'lanjut';
+    const lanjut = view !== 'baru';
+    const B = '/_blob/';
+    const raw = [
+      [1, 'What a weird day!', '1e98cd16ff7cf58c11e686c0d3944c7e', 15], [2, 'Some realization', '951690aa7e0feac928f17bcb4698f391', 10],
+      [3, 'A mask called happiness', '4fbc872df82438f86ec0cb6c16aea973', 10], [4, 'Embrace the cloud, embrace the darkness', '2f24474c5d807119aaf946b3abfc2041', 13],
+      [5, 'Peluk hujan, peluk mentari', 'd5454b04641b86a9b95ea46580464eff', 15]
+    ];
+    const chapters = raw.map(([n, title, id, panels], i) => {
+      const done = lanjut && n === 1, cur = lanjut && n === 2;
+      return {
+        n, title, ready: !!id, soon: !id, thumb: id ? B + id : '',
+        line: i === 0 ? 'transparent' : t.ln,
+        status: done ? 'Sudah dibaca' : cur ? 'Sedang dibaca · ' + panels + ' panel' : panels + ' panel',
+        statusColor: cur ? t.act : t.sec, hasProg: cur,
+        cta: done ? 'Ulang' : cur ? 'Lanjut' : 'Baca',
+        ctaLine: cur ? t.act : t.ln, imgOp: done ? 0.6 : 1
+      };
+    });
+    const ip = this.state.intro ?? ((this.props.intro ?? 'animasi') === 'mati' ? 'gone' : 'enter');
+    const vis = ip === 'show';
+    return { introOn: ip !== 'gone', introOp: vis ? 1 : 0, introY: vis ? '0px' : '10px', introBgOp: ip === 'leave' ? 0 : 1, introBlur: ip === 'leave' ? '8px' : '0px', skipIntro: () => this.leaveIntro(),
+      t, themeOpts, chapters, dark, light: !dark, isMemuat: view === 'memuat', notMemuat: view !== 'memuat', isLanjut: lanjut, isBaru: !lanjut };
+  }
+}
+</script>
+</body>
+</html>

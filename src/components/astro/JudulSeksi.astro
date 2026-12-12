@@ -1,0 +1,14 @@
+---
+interface Props {
+  id: string;
+  judul: string;
+  keterangan?: string;
+}
+const { id, judul, keterangan } = Astro.props;
+---
+<div class="mb-2 flex items-center gap-3">
+  <h2 id={id} class="grow border-l-3 border-accent pl-3 text-xl leading-[1.2] font-semibold tracking-[-0.02em]">
+    {judul}
+  </h2>
+  {keterangan && <span class="text-[13px] text-fg-muted">{keterangan}</span>}
+</div>

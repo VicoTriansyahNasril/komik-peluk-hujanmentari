@@ -1,0 +1,95 @@
+---
+import { Picture } from 'astro:assets';
+import { type CollectionEntry, getCollection } from 'astro:content';
+import AkhirChapter from '@/components/astro/AkhirChapter.astro';
+import { KartuSuara } from '@/components/islands/KartuSuara';
+import { Pembaca } from '@/components/islands/pembaca/Pembaca';
+import Base from '@/layouts/Base.astro';
+import { siapkanThumb } from '@/lib/gambar';
+
+export async function getStaticPaths() {
+  const semua = await getCollection('chapters', (c) => c.data.status === 'terbit');
+  return semua.map((c) => ({ params: { chapter: String(c.data.nomor) }, props: { chapter: c } }));
+}
+
+interface Props {
+  chapter: CollectionEntry<'chapters'>;
+}
+const { chapter } = Astro.props;
+const d = chapter.data;
+const semua = (await getCollection('chapters')).sort((a, b) => a.data.nomor - b.data.nomor);
+const terbit = semua.filter((c) => c.data.status === 'terbit');
+const menu = await Promise.all(
+  terbit.map(async (c) => ({
+    nomor: c.data.nomor,
+    judul: c.data.judul,
+    thumb: await siapkanThumb(c.data.thumbnail, 116),
+  })),
+);
+const lanjutan = terbit.find((c) => c.data.nomor === d.nomor + 1)?.data;
+const berikutnya = lanjutan && {
+  nomor: lanjutan.nomor,
+  judul: lanjutan.judul,
+  thumb: lanjutan.thumbnail,
+};
+---
+<Base
+  judul={`Chapter ${d.nomor}: ${d.judul} — Peluk Hujan, Peluk Mentari`}
+  deskripsi={`Baca Chapter ${d.nomor} "${d.judul}" dari webtoon Peluk Hujan, Peluk Mentari karya Alika.`}
+>
+  <Pembaca
+    client:load
+    nomor={d.nomor}
+    judul={d.judul}
+    jumlahChapter={semua.length}
+    nomorPanel={d.panel.map((p) => p.nomor)}
+    suara={d.suara}
+    menu={menu}
+  />
+  <main class="pt-14 pb-[60px]">
+    <h1 class="sr-only">Chapter {d.nomor}: {d.judul}</h1>
+    <div class="mx-auto max-w-[720px]">
+      {d.kartuSuara && d.suara.length > 0 && <KartuSuara client:load teks={d.kartuSuara} />}
+      <div class="bg-panel leading-[0]">
+        {
+          d.panel.map((p, i) => (
+            <figure id={`panel-${i + 1}`} data-panel={p.nomor} class="relative scroll-mt-14">
+              <Picture
+                src={p.gambar}
+                alt={p.alt}
+                formats={['avif', 'webp']}
+                widths={[480, 720, 1080]}
+                sizes="(max-width: 720px) 100vw, 720px"
+                loading={i < 3 ? 'eager' : 'lazy'}
+                fetchpriority={i === 0 ? 'high' : 'auto'}
+                decoding="async"
+                class="block h-auto w-full"
+              />
+              {p.animasi === 'hujan' && (
+                <video
+                  data-animasi="hujan"
+                  aria-hidden="true"
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  poster="/video/animasi-hujan-poster.jpg"
+                  class="pointer-events-none absolute inset-x-0 top-[19.1%] h-[60.6%] w-full object-cover opacity-85 mix-blend-screen"
+                >
+                  <source src="/video/animasi-hujan.webm" type="video/webm" />
+                  <source src="/video/animasi-hujan.mp4" type="video/mp4" />
+                </video>
+              )}
+              {p.teksSuara && (
+                <span class="teks-suara absolute top-3 left-3 rounded-full bg-caption px-2.5 py-1 text-[12px] leading-normal text-white">
+                  {p.teksSuara}
+                </span>
+              )}
+            </figure>
+          ))
+        }
+      </div>
+      <AkhirChapter nomor={d.nomor} jumlahChapter={semua.length} thumb={d.thumbnail} berikutnya={berikutnya} />
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,69 @@
+{
+  "nomor": 3,
+  "judul": "A mask called happiness",
+  "status": "terbit",
+  "thumbnail": "../../assets/thumb/chapter-3.jpg",
+  "kartuSuara": "Ketukan layar HP ikut terdengar di panel 1 sampai 3.",
+  "panel": [
+    {
+      "nomor": 1,
+      "gambar": "../../assets/komik/chapter-3/panel-01.webp",
+      "alt": "Peringatan fiksi. Jam istirahat 12.00; Aruniya menggulir media sosial di HP-nya.",
+      "teksSuara": "[suara: ketukan layar HP]"
+    },
+    {
+      "nomor": 2,
+      "gambar": "../../assets/komik/chapter-3/panel-02.webp",
+      "alt": "Media sosial teman-teman tampak bahagia; Aruniya termenung di bangku taman."
+    },
+    {
+      "nomor": 3,
+      "gambar": "../../assets/komik/chapter-3/panel-03.webp",
+      "alt": "Judul dan \"by Alika\". Mentari mengambil HP Aruniya: \"Hei!!\""
+    },
+    {
+      "nomor": 4,
+      "gambar": "../../assets/komik/chapter-3/panel-04.webp",
+      "alt": "Mentari: \"Kita ngapain sih— jealous dengan keadaan orang lain?~ Belum tentu juga loh mereka beneran bahagia…\""
+    },
+    {
+      "nomor": 5,
+      "gambar": "../../assets/komik/chapter-3/panel-05.webp",
+      "alt": "Mentari bercerita tentang si A yang menemukan \"safe space\"-nya di sekolah."
+    },
+    {
+      "nomor": 6,
+      "gambar": "../../assets/komik/chapter-3/panel-06.webp",
+      "alt": "Si B punya masalah mental dan bangkit lagi; lalu si C…"
+    },
+    {
+      "nomor": 7,
+      "gambar": "../../assets/komik/chapter-3/panel-07.webp",
+      "alt": "Si C baru saja \"kehilangan\", bangkit karena dukungan dan doa. Aruniya terpana."
+    },
+    {
+      "nomor": 8,
+      "gambar": "../../assets/komik/chapter-3/panel-08.webp",
+      "alt": "Aruniya: \"Begitu…?\" Mentari tersenyum di bawah langit cerah."
+    },
+    {
+      "nomor": 9,
+      "gambar": "../../assets/komik/chapter-3/panel-09.webp",
+      "alt": "\"Setiap orang memiliki badai mereka masing-masing…\" Aruniya menggenggam tangan Mentari."
+    },
+    {
+      "nomor": 10,
+      "gambar": "../../assets/komik/chapter-3/panel-10.webp",
+      "alt": "\"Akan ku coba, … mungkin…\" Mereka berfoto bersama (tap, click!)."
+    }
+  ],
+  "suara": [
+    {
+      "trek": "ketuk-hp",
+      "dari": 1,
+      "sampai": 3,
+      "gain": 0.8,
+      "cue": "Ketukan layar HP"
+    }
+  ]
+}

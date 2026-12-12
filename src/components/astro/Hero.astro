@@ -1,0 +1,48 @@
+---
+import { Image, Picture } from 'astro:assets';
+import sampul from '@/assets/sampul.jpg';
+import { TombolMulai } from '@/components/islands/TombolMulai';
+
+interface Props {
+  jumlahChapter: number;
+}
+const { jumlahChapter } = Astro.props;
+---
+<section aria-labelledby="judul" class="relative isolate overflow-hidden">
+  <Image
+    src={sampul}
+    alt=""
+    aria-hidden="true"
+    width={240}
+    quality={50}
+    class="hero-latar absolute inset-0 -z-10 size-full scale-[1.3] object-cover blur-[44px] saturate-[1.1]"
+  />
+  <div class="mx-auto flex max-w-[680px] flex-col items-center gap-4 px-5 pt-10 pb-9 text-center">
+    <Picture
+      src={sampul}
+      alt="Sampul Peluk Hujan, Peluk Mentari: Aruniya dan Mentari di bawah hujan"
+      widths={[240, 480]}
+      sizes="240px"
+      formats={['avif', 'webp']}
+      loading="eager"
+      fetchpriority="high"
+      class="h-[427px] w-[240px] rounded-[18px] border border-line object-cover shadow-sampul"
+    />
+    <h1 id="judul" class="mt-2 text-[clamp(30px,6vw,40px)] leading-[1.08] font-semibold tracking-[-0.03em]">
+      Peluk Hujan, Peluk Mentari
+    </h1>
+    <p class="text-[13px] text-fg-muted">
+      Karya <strong class="font-semibold text-fg">Alika</strong> · {jumlahChapter} chapter, tamat · dengan suara
+    </p>
+    <p class="max-w-[540px] text-[15.5px] leading-[1.65] text-fg-muted">
+      Di tengah riuhnya kehidupan sekolah, Aruniya menemukan pelarian kecil melalui doodle dan
+      gambar-gambar sederhana yang sering ia buat. Hingga suatu hari, ia bertemu Mentari, gadis
+      misterius yang hadir di tengah derasnya hujan dan perlahan membawa warna baru dalam
+      hari-harinya. Bersama Mentari, akankah Aruniya menemukan cahaya di balik mendung yang selama
+      ini menyelimuti hatinya?
+    </p>
+    <div class="mt-2">
+      <TombolMulai client:load jumlahChapter={jumlahChapter} />
+    </div>
+  </div>
+</section>

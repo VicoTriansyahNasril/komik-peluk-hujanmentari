@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  nama: string;
+  info: string;
+  gambar: ImageMetadata;
+  alt: string;
+  bulatAtas?: boolean;
+}
+const { nama, info, gambar, alt, bulatAtas = false } = Astro.props;
+---
+<figure class="flex items-end gap-4 overflow-hidden rounded-[20px] border border-line bg-surface pl-4">
+  <Image
+    src={gambar}
+    alt={alt}
+    width={130}
+    densities={[1, 2]}
+    class:list={['h-[214px] w-[130px] shrink-0 object-cover object-top', bulatAtas && 'mt-4 rounded-t-[12px]']}
+  />
+  <figcaption class="flex flex-col gap-1 self-center py-5 pr-5">
+    <span class="text-[17px] font-semibold">{nama}</span>
+    <span class="text-[13px] text-accent">{info}</span>
+    <span class="mt-1 text-[14px] leading-normal text-fg-muted"><slot /></span>
+  </figcaption>
+</figure>

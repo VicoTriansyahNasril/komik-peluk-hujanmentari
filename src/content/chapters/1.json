@@ -1,0 +1,94 @@
+{
+  "nomor": 1,
+  "judul": "What a weird day!",
+  "status": "terbit",
+  "thumbnail": "../../assets/thumb/chapter-1.jpg",
+  "kartuSuara": "Suara hujan ikut terdengar saat kamu sampai di panel 2 sampai 8.",
+  "panel": [
+    {
+      "nomor": 1,
+      "gambar": "../../assets/komik/chapter-1/panel-01.webp",
+      "alt": "Peringatan: cerita ini fiksi; nama, tokoh, tempat, dan peristiwa tidak merujuk pada pihak mana pun. Lalu langit mendung dan hujan deras, tsss…"
+    },
+    {
+      "nomor": 2,
+      "gambar": "../../assets/komik/chapter-1/panel-02.webp",
+      "alt": "Hujan di atas gedung sekolah, shhh… Bel berbunyi kriiing. Teman sekelas berbisik-bisik. Aruniya menghela napas: huft.",
+      "teksSuara": "[suara: hujan]"
+    },
+    {
+      "nomor": 3,
+      "gambar": "../../assets/komik/chapter-1/panel-03.webp",
+      "alt": "Kelas XI IPS. Teman sekelas: Buset, hujan dong… males banget. Gak ada yang mau asin-in ikan teri, apa? Aruniya, 17 tahun, menggambar di mejanya."
+    },
+    {
+      "nomor": 4,
+      "gambar": "../../assets/komik/chapter-1/panel-04.webp",
+      "alt": "Judul: Peluk Hujan, Peluk Mentari, by Alika. Doodle di buku Aruniya. Ya gak apa-apa sih, yang penting aku bawa payung!"
+    },
+    {
+      "nomor": 5,
+      "gambar": "../../assets/komik/chapter-1/panel-05.webp",
+      "alt": "Pulang sekolah, hujan sraaah. Aruniya membuka payung kuningnya sambil tersenyum. Dua teman memanggil: Aruniya!"
+    },
+    {
+      "nomor": 6,
+      "gambar": "../../assets/komik/chapter-1/panel-06.webp",
+      "alt": "Teman-teman: Eh, Naya! Kita pulang bareng yuk! Aruniya: Eh sorry ya, kayaknya kalian pulang duluan aja. Aku masih mau di sini aja, sambil nikmatin hujan."
+    },
+    {
+      "nomor": 7,
+      "gambar": "../../assets/komik/chapter-1/panel-07.webp",
+      "alt": "Teman-teman: Dih, dasar aneh! Bye bye. Aruniya tersenyum lebar dan melambai."
+    },
+    {
+      "nomor": 8,
+      "gambar": "../../assets/komik/chapter-1/panel-08.webp",
+      "alt": "Angin kencang, whoosh. Payung Aruniya terbalik: Kambing… perasaan gak apa-apa deh tadi. Tiba-tiba ngadi-ngadi nih payung. Byur! Aruniya basah kuyup."
+    },
+    {
+      "nomor": 9,
+      "gambar": "../../assets/komik/chapter-1/panel-09.webp",
+      "alt": "Payungnya rusak. Huft… Srakk! Srakk! Suara dari atas: Excuse me gadis— huaaaa!"
+    },
+    {
+      "nomor": 10,
+      "gambar": "../../assets/komik/chapter-1/panel-10.webp",
+      "alt": "Seorang gadis berkacamata jatuh dari pohon sambil berteriak ahhhh! Aruniya terkejut."
+    },
+    {
+      "nomor": 11,
+      "gambar": "../../assets/komik/chapter-1/panel-11.webp",
+      "alt": "Gadis berjas hujan biru muda berdiri di depan Aruniya. Di nametag-nya tertulis Mentari. Pft…"
+    },
+    {
+      "nomor": 12,
+      "gambar": "../../assets/komik/chapter-1/panel-12.webp",
+      "alt": "Mentari tertawa: Buahaha! Buset kocak! Itu payung kamu dapet dari mana? Kok kaya kusut gitu? Aruniya: Memangnya kenapa? Payungnya juga punyaku. Tak ada urusan, hmpph… Mentari: Tidak dipakai!"
+    },
+    {
+      "nomor": 13,
+      "gambar": "../../assets/komik/chapter-1/panel-13.webp",
+      "alt": "Mentari: Perkenalkan! Namaku Mentari. Aruniya: Udah tau, lagian namamu ada di nametag-mu tuh! Mentari: Dih! Santai aja kali. Oh iya, hehe~"
+    },
+    {
+      "nomor": 14,
+      "gambar": "../../assets/komik/chapter-1/panel-14.webp",
+      "alt": "Mentari: Kalau begitu! Karena sudah basah… Grab! Mentari menarik tangan Aruniya. Sekalian saja kita basah!"
+    },
+    {
+      "nomor": 15,
+      "gambar": "../../assets/komik/chapter-1/panel-15.webp",
+      "alt": "Yippieeee! Mentari dan Aruniya berlari menerobos hujan sambil bergandengan tangan. Payungnya udah encok, ih."
+    }
+  ],
+  "suara": [
+    {
+      "trek": "hujan",
+      "dari": 2,
+      "sampai": 8,
+      "gain": 0.6,
+      "cue": "Hujan"
+    }
+  ]
+}

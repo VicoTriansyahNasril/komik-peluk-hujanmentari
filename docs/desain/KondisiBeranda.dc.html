@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kondisi beranda</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/neuronworks/styles.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1366px; height: 1020px; box-sizing: border-box; padding: 40px 48px; background: #e9e4da; font-family: 'Geist', -apple-system, sans-serif; color: #2a1e17; display: flex; gap: 40px; align-items: flex-start">
+<section style="width: 390px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-height: 52px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 10.5px; letter-spacing: .08em; color: #5b4a3e">KONDISI 07</span>
+<h2 style="margin: 0; font-size: 15px; font-weight: 500">Pembaca kembali</h2>
+<span style="font-size: 12.5px; color: #5b4a3e">Tombol utama melanjutkan chapter terakhir</span>
+</div>
+<div style="width: 390px; height: 844px; border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 1px rgba(42,30,23,.10), 0 24px 48px -24px rgba(42,30,23,.4)">
+<dc-import name="Main" intro="mati" theme="gelap" view="lanjut" hint-size="390px,2700px"></dc-import>
+</div>
+</section>
+<section style="width: 390px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-height: 52px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 10.5px; letter-spacing: .08em; color: #5b4a3e">KONDISI 08</span>
+<h2 style="margin: 0; font-size: 15px; font-weight: 500">Pembaca baru, mode terang</h2>
+<span style="font-size: 12.5px; color: #5b4a3e">Belum ada progres, mulai dari Chapter 1</span>
+</div>
+<div style="width: 390px; height: 844px; border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 1px rgba(42,30,23,.10), 0 24px 48px -24px rgba(42,30,23,.4)">
+<dc-import name="Main" intro="mati" theme="terang" view="baru" hint-size="390px,2700px"></dc-import>
+</div>
+</section>
+<section style="width: 390px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-height: 52px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 10.5px; letter-spacing: .08em; color: #5b4a3e">KONDISI 09</span>
+<h2 style="margin: 0; font-size: 15px; font-weight: 500">Memuat beranda</h2>
+<span style="font-size: 12.5px; color: #5b4a3e">Kerangka sampul, judul, dan tombol baca</span>
+</div>
+<div style="width: 390px; height: 844px; border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 1px rgba(42,30,23,.10), 0 24px 48px -24px rgba(42,30,23,.4)">
+<dc-import name="Main" intro="mati" theme="gelap" view="memuat" hint-size="390px,2700px"></dc-import>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1366,"height":1020}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

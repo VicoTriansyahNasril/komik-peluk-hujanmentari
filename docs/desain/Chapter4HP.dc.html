@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Chapter 4 dengan animasi hujan dan suara</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/neuronworks/styles.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; min-height: 12000px; background: #121719">
+<dc-import name="Reader" theme="{{theme}}" chapter="4" view="baca" sound-state="tanya" captions="{{ true }}" hint-size="390px,12000px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["sistem","terang","gelap"],"default":"gelap"},"$preview":{"width":390,"height":12000}}'>
+class Component extends DCLogic {
+renderVals() { return { theme: this.props.theme ?? 'gelap' }; }
+}
+</script>
+</body>
+</html>

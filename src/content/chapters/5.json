@@ -1,0 +1,84 @@
+{
+  "nomor": 5,
+  "judul": "Peluk hujan, peluk mentari",
+  "status": "terbit",
+  "thumbnail": "../../assets/thumb/chapter-5.jpg",
+  "panel": [
+    {
+      "nomor": 1,
+      "gambar": "../../assets/komik/chapter-5/panel-01.webp",
+      "alt": "Peringatan fiksi. Doodle di buku, sret… thuk! \"Mulai hari itu…\" Aruniya kembali menggambar."
+    },
+    {
+      "nomor": 2,
+      "gambar": "../../assets/komik/chapter-5/panel-02.webp",
+      "alt": "Buku penuh doodle. \"Aku mencoba untuk lebih terbuka.\" Aruniya tertawa bersama teman-temannya."
+    },
+    {
+      "nomor": 3,
+      "gambar": "../../assets/komik/chapter-5/panel-03.webp",
+      "alt": "Judul. Aruniya: \"Aku cari Mentari loh?\" Teman-teman: \"Kamu cari siapa?\""
+    },
+    {
+      "nomor": 4,
+      "gambar": "../../assets/komik/chapter-5/panel-04.webp",
+      "alt": "\"Hah? Mentari? Matahari di langit kah?\" \"Bukan ih! Dia seorang perempuan… rambutnya cerah, panjang, pakai kacamata… kacamata nenek-nenek!\""
+    },
+    {
+      "nomor": 6,
+      "gambar": "../../assets/komik/chapter-5/panel-06.webp",
+      "alt": "\"Dia kan yang buat klub perkumpulan nilai-nilai kita yang anjlok?\" \"Setahu kami, tidak ada murid yang namanya…\""
+    },
+    {
+      "nomor": 7,
+      "gambar": "../../assets/komik/chapter-5/panel-07.webp",
+      "alt": "\"Mentari.\" Huh? \"Setahu kami, tidak ada yang namanya Mentari… Perasaan itu kamu sendiri deh.\""
+    },
+    {
+      "nomor": 8,
+      "gambar": "../../assets/komik/chapter-5/panel-08.webp",
+      "alt": "Sring— Drap drap! Aruniya berlari, woosh, lalu kembali ke kelas."
+    },
+    {
+      "nomor": 9,
+      "gambar": "../../assets/komik/chapter-5/panel-09.webp",
+      "alt": "Flip flip: buku doodle Aruniya terbuka, ada gambar Mentari di samping namanya."
+    },
+    {
+      "nomor": 10,
+      "gambar": "../../assets/komik/chapter-5/panel-10.webp",
+      "alt": "Tulisan di buku: \"Kalau suatu hari aku lupa cara tersenyum, semoga ada seseorang yang mengajakku hujan-hujanan…\" Aruniya tersenyum."
+    },
+    {
+      "nomor": 11,
+      "gambar": "../../assets/komik/chapter-5/panel-11.webp",
+      "alt": "Jam pulang sekolah 15.30. Aruniya berlari riang. Cerah! Matahari bersinar."
+    },
+    {
+      "nomor": 12,
+      "gambar": "../../assets/komik/chapter-5/panel-12.webp",
+      "alt": "Payung kuning dibuka: tara! Click! Huft!"
+    },
+    {
+      "nomor": 13,
+      "gambar": "../../assets/komik/chapter-5/panel-13.webp",
+      "alt": "Aruniya tersenyum, berlari keluar, splash!"
+    },
+    {
+      "nomor": 14,
+      "gambar": "../../assets/komik/chapter-5/panel-14.webp",
+      "alt": "Teman-teman menyapa di gerbang: Yo! Oh! Heya!"
+    },
+    {
+      "nomor": 15,
+      "gambar": "../../assets/komik/chapter-5/panel-15.webp",
+      "alt": "Bayangan Mentari tersenyum di samping Aruniya. \"Hujan mungkin akan datang lagi, namun kini aku tau…\""
+    },
+    {
+      "nomor": 16,
+      "gambar": "../../assets/komik/chapter-5/panel-16.webp",
+      "alt": "\"Aku tidak harus berhenti berjalan hanya karena langit sedang menangis.\" \"Peluk hujan, peluk mentari…\" Aruniya tersenyum."
+    }
+  ],
+  "suara": []
+}

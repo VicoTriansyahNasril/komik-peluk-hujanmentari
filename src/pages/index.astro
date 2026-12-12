@@ -1,0 +1,58 @@
+---
+import { getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import upiMerah from '@/assets/logo/upi-merah.png';
+import upiPutih from '@/assets/logo/upi-putih.png';
+import aruniya from '@/assets/tokoh/aruniya.png';
+import mentari from '@/assets/tokoh/mentari.jpg';
+import Footer from '@/components/astro/Footer.astro';
+import Header from '@/components/astro/Header.astro';
+import Hero from '@/components/astro/Hero.astro';
+import JudulSeksi from '@/components/astro/JudulSeksi.astro';
+import KartuTokoh from '@/components/astro/KartuTokoh.astro';
+import { DaftarChapter } from '@/components/islands/DaftarChapter';
+import { Pembuka } from '@/components/islands/Pembuka';
+import Base from '@/layouts/Base.astro';
+import { siapkanThumb } from '@/lib/gambar';
+
+const semua = (await getCollection('chapters')).sort((a, b) => a.data.nomor - b.data.nomor);
+const terbit = semua.filter((c) => c.data.status === 'terbit');
+const chapters = await Promise.all(
+  terbit.map(async (c) => ({
+    nomor: c.data.nomor,
+    judul: c.data.judul,
+    jumlahPanel: c.data.panel.length,
+    thumb: await siapkanThumb(c.data.thumbnail),
+  })),
+);
+const logoPutih = await getImage({ src: upiPutih, height: 88 });
+const logoMerah = await getImage({ src: upiMerah, height: 88 });
+---
+<Base judul="Peluk Hujan, Peluk Mentari — webtoon karya Alika">
+  <Pembuka client:load logoPutih={logoPutih.src} logoMerah={logoMerah.src} />
+  <div id="atas"></div>
+  <Header />
+  <main>
+    <Hero jumlahChapter={semua.length} />
+
+    <section aria-labelledby="ch-h" class="mx-auto max-w-[680px] px-5 pt-2 pb-10">
+      <JudulSeksi id="ch-h" judul="Semua Chapter" keterangan={`${terbit.length} dari ${semua.length} terbit`} />
+      <DaftarChapter client:load chapters={chapters} />
+    </section>
+
+    <section aria-labelledby="tokoh-h" class="mx-auto max-w-[680px] px-5 pb-12">
+      <JudulSeksi id="tokoh-h" judul="Tokoh" />
+      <div class="mt-3 grid gap-3 sm:grid-cols-2">
+        <KartuTokoh nama="Aruniya" info="17 tahun · Kelas XI IPS" gambar={aruniya} alt="Aruniya berjaket merah memegang buku gambar">
+          Dipanggil Naya. Suka menggambar doodle di sela pelajaran, dan diam-diam menyimpan
+          mendungnya sendiri.
+        </KartuTokoh>
+        <KartuTokoh nama="Mentari" info="Jas hujan biru muda · selalu tertawa" gambar={mentari} alt="Mentari berkacamata dengan jas hujan biru muda" bulatAtas>
+          Datang bersama hujan, jatuh dari pohon, lalu mengajak Aruniya hujan-hujanan. Siapa dia
+          sebenarnya?
+        </KartuTokoh>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
