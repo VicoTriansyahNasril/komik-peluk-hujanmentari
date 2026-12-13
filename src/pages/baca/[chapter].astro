@@ -2,7 +2,6 @@
 import { Picture } from 'astro:assets';
 import { type CollectionEntry, getCollection } from 'astro:content';
 import AkhirChapter from '@/components/astro/AkhirChapter.astro';
-import { KartuSuara } from '@/components/islands/KartuSuara';
 import { Pembaca } from '@/components/islands/pembaca/Pembaca';
 import Base from '@/layouts/Base.astro';
 import { siapkanThumb } from '@/lib/gambar';
@@ -49,7 +48,6 @@ const berikutnya = lanjutan && {
   <main class="pt-14 pb-[60px]">
     <h1 class="sr-only">Chapter {d.nomor}: {d.judul}</h1>
     <div class="mx-auto max-w-[720px]">
-      {d.kartuSuara && d.suara.length > 0 && <KartuSuara client:load teks={d.kartuSuara} />}
       <div class="bg-panel leading-[0]">
         {
           d.panel.map((p, i) => (

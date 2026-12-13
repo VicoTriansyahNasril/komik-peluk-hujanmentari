@@ -35,15 +35,17 @@ export function usePanelDanSuara(nomor: number, nomorPanel: number[], peta: Suar
       timerCue = setTimeout(() => setBaruMulai(false), CUE_BARU_MS);
     });
 
-    // Suara yang sudah dipilih di chapter sebelumnya butuh gesture baru di halaman ini.
+    // Suara nyala secara bawaan. Coba langsung; bila peramban memblokir autoplay,
+    // trek baru berbunyi setelah gesture pertama di halaman ini.
     const bukaDenganGestur = (): void => {
       for (const g of GESTUR) document.removeEventListener(g, bukaDenganGestur);
       if (statusSuara.get() === 'nyala') void mesin.buka();
     };
     if (statusSuara.get() === 'nyala') {
+      void mesin.buka();
       for (const g of GESTUR) document.addEventListener(g, bukaDenganGestur, { once: true });
     }
-    // Dipanggil sinkron di dalam klik "Nyalakan suara", jadi play() masih dalam gesture pengguna.
+    // Dipanggil sinkron di dalam klik tombol suara, jadi play() masih dalam gesture pengguna.
     const lepasStatus = statusSuara.subscribe((s) => {
       if (s === 'nyala') void mesin.buka();
       else mesin.matikan();

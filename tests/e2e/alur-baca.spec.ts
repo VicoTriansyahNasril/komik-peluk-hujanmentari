@@ -23,11 +23,10 @@ test('tombol tema mengubah data-theme dan tersimpan setelah reload', async ({ pa
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 
-test('pembaca chapter 1: kartu suara, navigasi, menu chapter', async ({ page }) => {
+test('pembaca chapter 1: suara nyala bawaan, navigasi, menu chapter', async ({ page }) => {
   await page.goto('/baca/1');
-  await expect(page.getByText('Dengar hujannya juga?')).toBeVisible();
-  await page.getByRole('button', { name: 'Tanpa suara' }).click();
-  await expect(page.getByText('Dengar hujannya juga?')).toBeHidden();
+  await expect(page.getByText('Dengar hujannya juga?')).toHaveCount(0);
+  await expect(page.locator('html')).toHaveAttribute('data-suara', 'nyala');
   await expect(page.getByRole('button', { name: 'Chapter sebelumnya' })).toBeDisabled();
   await page.getByRole('button', { name: /buka daftar chapter/ }).click();
   await expect(page.locator('#menu-chapter a[aria-current="page"]')).toHaveAttribute(
@@ -36,8 +35,7 @@ test('pembaca chapter 1: kartu suara, navigasi, menu chapter', async ({ page }) 
   );
   await page.getByRole('link', { name: 'Chapter berikutnya: Chapter 2' }).click();
   await expect(page).toHaveURL(/\/baca\/2$/);
-  // Pilihan suara diingat: kartu tidak muncul lagi.
-  await expect(page.getByText('Dengar hujannya juga?')).toBeHidden();
+  await expect(page.locator('html')).toHaveAttribute('data-suara', 'nyala');
 });
 
 test('chapter yang tidak ada → 404', async ({ page }) => {

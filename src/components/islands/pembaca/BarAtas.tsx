@@ -21,7 +21,7 @@ const TOMBOL = 'grid size-11 shrink-0 place-items-center rounded-full text-fg';
 
 export function BarAtas(p: Props) {
   const terlihat = useStore(barTerlihat);
-  const status = useStoreKlien(statusSuara, 'tanya');
+  const status = useStoreKlien(statusSuara, 'nyala');
   const [buka, setBuka] = useState(false);
   const nyala = status === 'nyala';
 

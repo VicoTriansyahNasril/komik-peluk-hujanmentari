@@ -74,11 +74,6 @@
   [data-teks-suara="off"] .teks-suara {
     display: none;
   }
-
-  /* Kartu "Dengar hujannya juga?" hanya untuk yang belum memilih — disembunyikan sebelum dicat. */
-  :root:not([data-suara="tanya"]) .kartu-suara {
-    display: none;
-  }
 }
 
 /* Layar pembuka: timeline lewat CSS supaya tetap jalan meski JavaScript gagal dimuat. */

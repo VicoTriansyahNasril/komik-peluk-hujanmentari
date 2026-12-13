@@ -14,7 +14,7 @@ const kanonik = new URL(Astro.url.pathname, Astro.site);
 const og = new URL('/og.jpg', Astro.site);
 ---
 <!doctype html>
-<html lang="id" data-theme="light" data-teks-suara="off" data-suara="tanya">
+<html lang="id" data-theme="light" data-teks-suara="off" data-suara="nyala">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -28,7 +28,7 @@ const og = new URL('/og.jpg', Astro.site);
             p === 'gelap' || (p === 'sistem' && matchMedia('(prefers-color-scheme: dark)').matches);
           d.dataset.theme = gelap ? 'dark' : 'light';
           d.dataset.teksSuara = localStorage.getItem('phpm-teks-suara') === '1' ? 'on' : 'off';
-          d.dataset.suara = localStorage.getItem('phpm-suara') ?? 'tanya';
+          d.dataset.suara = localStorage.getItem('phpm-suara') === 'mati' ? 'mati' : 'nyala';
           if (sessionStorage.getItem('phpm-pembuka') === '1') d.dataset.pembuka = 'selesai';
         } catch {}
       })();

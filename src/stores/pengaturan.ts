@@ -2,7 +2,7 @@ import { persistentAtom } from '@nanostores/persistent';
 import { atom } from 'nanostores';
 import type { Tema } from '@/lib/tema';
 
-export type StatusSuara = 'tanya' | 'nyala' | 'mati';
+export type StatusSuara = 'nyala' | 'mati';
 
 export interface ProgresChapter {
   /** Panel terjauh yang sudah terlihat (urutan tampil, mulai 1). */
@@ -32,9 +32,9 @@ export const tema = persistentAtom<Tema>('phpm-tema', 'sistem', {
   decode: pilihan(['sistem', 'terang', 'gelap'], 'sistem'),
 });
 
-export const statusSuara = persistentAtom<StatusSuara>('phpm-suara', 'tanya', {
+export const statusSuara = persistentAtom<StatusSuara>('phpm-suara', 'nyala', {
   encode: (v) => v,
-  decode: pilihan(['tanya', 'nyala', 'mati'], 'tanya'),
+  decode: pilihan(['nyala', 'mati'], 'nyala'),
 });
 
 export const volume = persistentAtom<number>('phpm-volume', 0.8, {

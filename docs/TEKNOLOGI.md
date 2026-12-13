@@ -84,7 +84,7 @@ peluk-hujan-peluk-mentari/
 │  ├─ assets/
 │  │  ├─ komik/chapter-1/panel-01.png …   (PNG asli dari konten/komik)
 │  │  ├─ sampul.jpg
-│  │  ├─ tokoh/aruniya.png, mentari.jpg
+│  │  ├─ tokoh/aruniya.jpg, mentari.jpg (potongan Ch.1 panel 15)
 │  │  └─ logo/upi-putih.png, upi-merah.png
 │  ├─ content/
 │  │  └─ chapters/1.json … 5.json
@@ -464,7 +464,7 @@ Cara mencapainya:
 
 - Layar pembuka muncul sekali, bisa dilewati, lalu beranda tampil.
 - Tombol tema mengubah `data-theme` dan tersimpan setelah reload.
-- `/baca/1`: kartu suara muncul → "Tanpa suara" menyembunyikannya; tombol sebelumnya nonaktif; menu chapter terbuka; navigasi ke Chapter 2.
+- `/baca/1`: tidak ada kartu suara, `data-suara="nyala"` bawaan; tombol sebelumnya nonaktif; menu chapter terbuka; navigasi ke Chapter 2.
 - `/baca/6` → halaman 404.
 - `/baca/4`: animasi hujan di panel 2 diputar saat terlihat dan berhenti saat digulir lewat; dengan reduced motion tidak diputar.
 - Pemeriksaan aksesibilitas otomatis dengan `@axe-core/playwright` di semua halaman.

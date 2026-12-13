@@ -20,19 +20,19 @@ const { jumlahChapter } = Astro.props;
   <div class="mx-auto flex max-w-[680px] flex-col items-center gap-4 px-5 pt-10 pb-9 text-center">
     <Picture
       src={sampul}
-      alt="Sampul Peluk Hujan, Peluk Mentari: Aruniya dan Mentari di bawah hujan"
+      alt="Sampul Peluk Hujan, Peluk Mentari: Aruniya berdiri di bawah payung emas di antara dua bayangan dirinya"
       widths={[240, 480]}
       sizes="240px"
       formats={['avif', 'webp']}
       loading="eager"
       fetchpriority="high"
-      class="h-[427px] w-[240px] rounded-[18px] border border-line object-cover shadow-sampul"
+      class="h-[348px] w-[240px] rounded-[18px] border border-line object-cover shadow-sampul"
     />
     <h1 id="judul" class="mt-2 text-[clamp(30px,6vw,40px)] leading-[1.08] font-semibold tracking-[-0.03em]">
       Peluk Hujan, Peluk Mentari
     </h1>
     <p class="text-[13px] text-fg-muted">
-      Karya <strong class="font-semibold text-fg">Alika</strong> · {jumlahChapter} chapter, tamat · dengan suara
+      Karya <a href="https://www.instagram.com/alikanyan12/" target="_blank" rel="noopener noreferrer" aria-label="Alika di Instagram (tab baru)" class="font-semibold text-fg underline decoration-line decoration-1 underline-offset-[3px] hover:decoration-current focus-visible:decoration-current">Alika</a> · {jumlahChapter} chapter
     </p>
     <p class="max-w-[540px] text-[15.5px] leading-[1.65] text-fg-muted">
       Di tengah riuhnya kehidupan sekolah, Aruniya menemukan pelarian kecil melalui doodle dan

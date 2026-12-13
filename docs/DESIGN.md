@@ -46,7 +46,7 @@ Spesifikasi desain lengkap untuk website baca komik **Peluk Hujan, Peluk Mentari
 1. **Komik adalah bintangnya.** UI tenang, panel tampil penuh lebar tanpa jarak, dan tidak ada dekorasi yang bersaing dengan gambar.
 2. **Hujan & mentari.** Mode gelap = _hujan_ (abu kebiruan, aksen emas), mode terang = _mentari_ (krem hangat, aksen merah jaket Aruniya). Tema mengikuti HP secara bawaan.
 3. **Satu kolom di tengah.** Mengikuti tampilan lama Loud Inside yang disukai: sampul besar di tengah, judul, sinopsis, satu tombol bulat besar, lalu daftar chapter.
-4. **Suara itu pilihan.** Pembaca selalu ditanya dulu; suara tidak pernah berbunyi diam-diam.
+4. **Suara nyala secara bawaan.** Tidak ada kartu pertanyaan; suara berbunyi begitu peramban mengizinkan (paling lambat setelah ketukan pertama), dan bisa dimatikan lewat tombol speaker di bar atas.
 5. **Ramah semua pembaca.** Kontras AA, tombol ≥ 44 px, teks alt di setiap panel, teks suara untuk yang membaca tanpa audio, dan menghormati `prefers-reduced-motion`.
 6. **Tanpa catatan desain di produk akhir.** Teks seperti "pratinjau 4 dari 15" hanya ada di canvas, tidak di website.
 
@@ -196,9 +196,9 @@ Satu kolom, maks 680px, rata tengah. Urutan dari atas:
 
 - Latar: sampul yang sama, `object-fit: cover`, `blur(44px) saturate(1.1)`, `scale(1.3)`, opacity 0.5 (gelap) / 0.35 (terang), diberi `mask-image: linear-gradient(#000 35%, transparent)` supaya memudar ke `--bg`.
 - Isi (rata tengah, gap 16px, padding 40px 20px 36px):
-  1. **Sampul** 240 × 427px (rasio 9:16), radius 18px, border `--line`, bayangan sampul.
+  1. **Sampul** 240 × 348px (rasio sampul resmi 2302 × 3333), radius 18px, border `--line`, bayangan sampul.
   2. **h1** "Peluk Hujan, Peluk Mentari".
-  3. **Meta**: `Karya Alika · 5 chapter, tamat · dengan suara` (13px; "Alika" tebal `--fg`).
+  3. **Meta**: `Karya Alika · 5 chapter` (13px; "Alika" tebal `--fg`).
   4. **Sinopsis** (15.5px/1.65, maks 540px, `--fg-muted`).
   5. **Tombol utama** (pil, tinggi 54px, padding 30–34px, 16px/600, ikon play 16px):
      - Pembaca baru → **"Mulai Baca"** → `/baca/1`
@@ -220,7 +220,7 @@ Satu kolom, maks 680px, rata tengah. Urutan dari atas:
 ### 6.4 Tokoh
 
 - Judul seksi "Tokoh" (gaya sama dengan 6.3). Dua kartu `--surface`, radius 20px, border `--line`:
-  - **Aruniya**: gambar `tokoh-arinaya.png` 130 × 214px menempel di bawah kartu; teks: nama (17px/600), `17 tahun · Kelas XI IPS`, deskripsi.
+  - **Aruniya**: gambar `tokoh/aruniya.jpg`, potongan Aruniya dari ilustrasi yang sama dengan Mentari (Ch.1 panel 15, Mentari menarik tangan Aruniya), 130 × 214px, radius 12px atas; teks: nama (17px/600), `17 tahun · Kelas XI IPS`, deskripsi.
   - **Mentari**: gambar `tokoh-mentari.jpg` 130 × 214px (radius 12px atas); teks: nama, `Jas hujan biru muda · selalu tertawa`, deskripsi diakhiri pertanyaan "Siapa dia sebenarnya?".
 
 ### 6.5 Footer
@@ -235,7 +235,7 @@ Satu kolom, maks 680px, rata tengah. Urutan dari atas:
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | Pembaca baru    | Tombol "Mulai Baca", semua status "N panel"                                                                                        |
 | Pembaca kembali | Tombol "Lanjutkan Chapter N", status sudah/sedang dibaca, progres                                                                  |
-| Memuat          | Skeleton sampul 240×427 + 2 baris teks + tombol 200×52 (`--sunken`), teks `Menyiapkan sampul dan daftar chapter…`, `role="status"` |
+| Memuat          | Skeleton sampul 240×348 + 2 baris teks + tombol 200×52 (`--sunken`), teks `Menyiapkan sampul dan daftar chapter…`, `role="status"` |
 
 ---
 
@@ -253,13 +253,10 @@ Kolom tunggal, panel **selebar layar, maks 720px di desktop** (di tengah), latar
   - Switch **Teks suara** (`role="switch"`, track 40×24, knob 18px): "Keterangan suara di panel, untuk yang membaca tanpa audio".
 - **Bar suara** (saat suara menyala, tinggi 42px): titik status 8px (`--accent` saat suara baru dimulai, `--line` saat diam) · teks suara yang sedang main (`aria-live="polite"`) · slider volume 96px.
 
-### 7.2 Kartu "Dengar hujannya juga?"
+### 7.2 Suara nyala bawaan (dulu: kartu "Dengar hujannya juga?")
 
-- Muncul di atas panel pertama saat pertama dibuka (status suara = _tanya_), hanya di chapter yang punya suara.
-- Kartu `--surface`, radius 18px, margin 16px. Ikon awan hujan `--accent`.
-- Judul "Dengar hujannya juga?" + teks per chapter (lihat §8.2, kolom "Teks kartu").
-- Dua tombol sama lebar (46px): **Nyalakan suara** (utama) · **Tanpa suara** (outline).
-- Pilihan disimpan (localStorage) dan tidak ditanya lagi di chapter berikutnya.
+- Tidak ada kartu pertanyaan lagi. Status suara bawaan = _nyala_; mesin suara langsung mencoba memutar, dan bila diblokir peramban, berbunyi setelah ketukan/tombol pertama.
+- Pilihan nyala/mati dari tombol speaker disimpan (localStorage) dan berlaku di chapter berikutnya.
 
 ### 7.3 Panel
 
@@ -283,7 +280,7 @@ Kolom tunggal, panel **selebar layar, maks 720px di desktop** (di tengah), latar
 
 | Kondisi                   | Tampilan                                                                                                                                                                                                                                                                                 |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pertama dibuka            | Kartu "Dengar hujannya juga?" di atas panel (hanya di chapter yang punya suara; Ch.5 tidak)                                                                                                                                                                                              |
+| Pertama dibuka            | Suara langsung nyala (tanpa kartu pertanyaan); tombol speaker di bar atas untuk mematikan                                                                                                                                                                                                |
 | Suara menyala             | Bar suara + (opsional) teks suara di panel                                                                                                                                                                                                                                               |
 | Memuat                    | `Menyiapkan N panel Chapter N…` + bar progres 2px + skeleton panel                                                                                                                                                                                                                       |
 | Koneksi putus             | Kartu tengah: ikon wifi putus, **"Sinyalnya ikut kehujanan"**, "Panel belum bisa dimuat karena koneksi terputus. Panel yang sudah tampil tetap bisa dibaca.", tombol **Coba lagi**, tautan "Kembali ke daftar chapter", `role="alert"`                                                   |
@@ -376,7 +373,7 @@ Gain adalah titik awal; sesuaikan setelah didengar di HP sungguhan.
 | `konten/logo/`                           | Logo UPI putih & merah                                                                            | Layar pembuka, footer                       |
 | `konten/_lama/`                          | File lama yang sudah diganti                                                                      | Boleh dihapus                               |
 
-> **Sampul resmi belum ikut.** File "RENDER, WITH TITLE" di Drive berukuran > 10 MB sehingga tidak bisa diunduh lewat koneksi Drive. `sampul-sementara.jpg` adalah susunan sementara. Ganti dengan sampul resmi (ekspor JPG/WebP ±1080 × 1920) sebelum rilis.
+> **Sampul resmi sudah terpasang.** File "RENDER, WITH TITLE" (2302 × 3333) diperkecil ke `src/assets/sampul.jpg` 960 × 1390; `sampul-sementara.jpg` tidak dipakai lagi.
 
 ---
 
@@ -388,7 +385,7 @@ Gain adalah titik awal; sesuaikan setelah didengar di HP sungguhan.
 | Tombol beranda | `Mulai Baca` · `Lanjutkan Chapter N` · `atau mulai dari Chapter 1`                                                                                                                                      |
 | Daftar chapter | `Semua Chapter` · `5 dari 5 terbit` · `Baca` / `Lanjut` / `Ulang` · `Segera hadir` · `Sudah dibaca` · `Sedang dibaca · N panel`                                                                         |
 | Tema           | `Ikuti tema HP` · `Mode terang (mentari)` · `Mode gelap (hujan)`; singkat: `Ikuti HP` · `Mentari` · `Hujan`                                                                                             |
-| Suara          | `Dengar hujannya juga?` · `Nyalakan suara` · `Tanpa suara` · `Matikan suara` · `Teks suara` · `Chapter ini tanpa suara`                                                                                 |
+| Suara          | `Matikan suara` · `Teks suara` · `Chapter ini tanpa suara`                                                                                                                                              |
 | Memuat         | `Menyiapkan sampul dan daftar chapter…` · `Menyiapkan N panel Chapter N…`                                                                                                                               |
 | Galat          | `Sinyalnya ikut kehujanan` · `Coba lagi` · `Kembali ke daftar chapter`                                                                                                                                  |
 | 404            | `Chapter ini tidak ditemukan` · `Lihat semua chapter`                                                                                                                                                   |
