@@ -31,7 +31,7 @@ Spesifikasi desain lengkap untuk website baca komik **Peluk Hujan, Peluk Mentari
 | 4   | Embrace the cloud, embrace the darkness | Terbit         | 13           | `web/gambar/thumb-chapter-4.jpg` |
 | 5   | Peluk hujan, peluk mentari              | Terbit (tamat) | 15           | `web/gambar/thumb-chapter-5.jpg` |
 
-> **Penomoran Chapter 5:** file dari kreator bernomor PANEL 1–4 lalu 6–16 (tidak ada PANEL 5). Isinya tetap nyambung (panel 4 → 6), jadi nama file dibiarkan sesuai aslinya (`panel-01` … `panel-04`, `panel-06` … `panel-16`). Website menampilkannya berurutan, 15 panel.
+> **Penomoran Chapter 5:** file dari kreator bernomor PANEL 1–4 lalu 6–16 (tidak ada PANEL 5). Isinya tetap nyambung (panel 4 → 6), jadi nama file dibiarkan sesuai aslinya (`panel-01` … `panel-04`, `panel-06` … `panel-16`). Website menampilkannya berurutan, 15 panel. Di folder Drive revisi (Des 2026) kreator menomori ulang jadi PANEL 1–15, jadi PANEL 5–15 di Drive = `panel-06` … `panel-16` di repo (mis. PANEL 9 (REVISI) = `panel-10`).
 
 > **Nama tokoh:** sinopsis resmi dari kreator memakai **Aruniya**. Beberapa panel menulis "ARINAYA" (Ch.1 panel 5, Ch.5 panel 3, 6, 9), sedangkan Ch.1 panel 3 menulis "ARUNIYA". Website mengikuti sinopsis: **Aruniya**. Teks di dalam gambar panel tidak diubah.
 
