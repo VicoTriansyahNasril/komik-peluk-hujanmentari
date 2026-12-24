@@ -33,7 +33,7 @@ Spesifikasi desain lengkap untuk website baca komik **Peluk Hujan, Peluk Mentari
 
 > **Penomoran Chapter 5:** file dari kreator bernomor PANEL 1–4 lalu 6–16 (tidak ada PANEL 5). Isinya tetap nyambung (panel 4 → 6), jadi nama file dibiarkan sesuai aslinya (`panel-01` … `panel-04`, `panel-06` … `panel-16`). Website menampilkannya berurutan, 15 panel. Di folder Drive revisi (Des 2026) kreator menomori ulang jadi PANEL 1–15, jadi PANEL 5–15 di Drive = `panel-06` … `panel-16` di repo (mis. PANEL 9 (REVISI) = `panel-10`).
 
-> **Nama tokoh:** sinopsis resmi dari kreator memakai **Aruniya**. Beberapa panel menulis "ARINAYA" (Ch.1 panel 5, Ch.5 panel 3, 6, 9), sedangkan Ch.1 panel 3 menulis "ARUNIYA". Website mengikuti sinopsis: **Aruniya**. Teks di dalam gambar panel tidak diubah.
+> **Nama tokoh:** sinopsis resmi dari kreator memakai **Aruniya**. Beberapa panel menulis "ARINAYA" (Ch.1 panel 3 (sejak revisi) dan 5, Ch.5 panel 3, 6, 9). Website mengikuti sinopsis: **Aruniya**. Teks di dalam gambar panel tidak diubah.
 
 ### Sinopsis (dari kreator, dipakai apa adanya di beranda)
 
