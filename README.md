@@ -2,7 +2,16 @@
 
 Website baca webtoon **Peluk Hujan, Peluk Mentari** karya Salmalika Savita (Alika). Lima chapter, tamat, dengan suara.
 
+Website ini dikembangkan oleh [Vico Triansyah Nasril](https://github.com/VicoTriansyahNasril) untuk mendukung publikasi webtoon Salmalika, supaya ceritanya bisa dibaca dengan nyaman di ponsel maupun desktop.
+
 Alamat produksi: https://peluk-hujanmentari.vercel.app (nama proyek Vercel: `peluk-hujanmentari`).
+
+## Kredit
+
+| Bagian                                   | Oleh                                                              |
+| ---------------------------------------- | ----------------------------------------------------------------- |
+| Webtoon: cerita, tokoh, ilustrasi, suara | Salmalika Savita (Alika), Pendidikan Multimedia UPI Kampus Cibiru |
+| Website: pengembangan dan deployment     | Vico Triansyah Nasril                                             |
 
 ## Stack
 
@@ -39,7 +48,6 @@ pnpm test:e2e     # alur + aksesibilitas (Playwright + axe), butuh `pnpm build` 
 ## Catatan
 
 - Sumber panel memakai versi WebP 1080 px dari paket konten, karena beberapa PNG asli (hingga 12,8 MB) melebihi batas 5 MB per file di repo.
-- `src/assets/sampul.jpg` masih **sampul sementara** — ganti dengan sampul resmi (±1080×1920) sebelum rilis.
 - **Astro 7, bukan Astro 6** seperti di `docs/TEKNOLOGI.md`: Astro < 7.2.8 punya celah critical (GHSA-26w7-cxv4-gfx2, RCE lewat optimasi gambar AVIF) dan sharp < 0.35.4 punya celah high. Sisa dokumen tetap berlaku.
 - Daftar periksa rilis ada di `docs/TEKNOLOGI.md` §12.
 
@@ -49,4 +57,4 @@ Impor repo di Vercel (preset Astro terdeteksi otomatis), Project Name `peluk-huj
 
 ---
 
-Semua ilustrasi dan suara © Salmalika Savita. Logo milik Universitas Pendidikan Indonesia. Tidak untuk digunakan ulang tanpa izin.
+Konten webtoon (cerita, tokoh, ilustrasi, dan suara) © Salmalika Savita. Kode website © Vico Triansyah Nasril. Logo milik Universitas Pendidikan Indonesia. Tidak untuk digunakan ulang tanpa izin.
